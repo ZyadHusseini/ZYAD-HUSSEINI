@@ -13,6 +13,15 @@ export interface WindowState {
 interface Props {
   win: WindowState;
   isMobile: boolean;
+  /**
+   * "viewport" positions against the window (the standalone /desktop/ page);
+   * "contained" positions against the nearest positioned ancestor, so the same
+   * component works inside a bounded panel on the home page without windows
+   * escaping the section or fighting page scroll.
+   */
+  mode?: "viewport" | "contained";
+  /** Drag clamp, in the coordinate space implied by `mode`. */
+  bounds?: { width: number; height: number };
   onFocus: () => void;
   onClose: () => void;
   onMinimise: () => void;
@@ -32,8 +41,9 @@ interface Props {
  * browser's own scrolling.
  */
 export default function AppWindow({
-  win, isMobile, onFocus, onClose, onMinimise, onMove,
+  win, isMobile, mode = "viewport", bounds, onFocus, onClose, onMinimise, onMove,
 }: Props) {
+  const contained = mode === "contained";
   const { app } = win;
   const dragging = useRef<{ dx: number; dy: number } | null>(null);
   const [closing, setClosing] = useState(false);
@@ -64,8 +74,12 @@ export default function AppWindow({
 
   const onDrag = (e: React.PointerEvent) => {
     if (!dragging.current) return;
-    const maxX = window.innerWidth - 180;
-    const maxY = window.innerHeight - 120;
+    const w = bounds?.width ?? window.innerWidth;
+    const h = bounds?.height ?? window.innerHeight;
+    // Leave part of the title bar reachable rather than clamping to the full
+    // frame, so a window dragged to an edge can always be dragged back.
+    const maxX = w - 180;
+    const maxY = h - 120;
     onMove(
       Math.max(-140, Math.min(maxX, e.clientX - dragging.current.dx)),
       Math.max(0, Math.min(maxY, e.clientY - dragging.current.dy)),
@@ -83,7 +97,12 @@ export default function AppWindow({
 
   const style = isMobile
     ? { zIndex: win.z }
-    : { left: win.x, top: win.y, zIndex: win.z, width: "min(38rem, 92vw)" };
+    : {
+        left: win.x,
+        top: win.y,
+        zIndex: win.z,
+        width: contained ? "min(30rem, 88%)" : "min(38rem, 92vw)",
+      };
 
   return (
     <div
@@ -94,7 +113,13 @@ export default function AppWindow({
       onPointerDown={onFocus}
       style={style}
       className={`${
-        isMobile ? "fixed inset-x-0 bottom-0 top-14" : "absolute max-h-[78vh]"
+        isMobile
+          ? contained
+            ? "absolute inset-0"
+            : "fixed inset-x-0 bottom-0 top-14"
+          : contained
+            ? "absolute max-h-[85%]"
+            : "absolute max-h-[78vh]"
       } flex flex-col overflow-hidden rounded-xl border border-white/15 bg-slate-950/95 shadow-2xl shadow-black/60 backdrop-blur-xl transition-transform duration-150 ${
         closing ? "scale-95 opacity-0" : "scale-100 opacity-100"
       }`}

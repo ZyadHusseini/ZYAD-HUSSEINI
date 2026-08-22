@@ -10,6 +10,7 @@ import ExperienceSection from "./components/ExperienceSection";
 import ProjectsSection from "./components/ProjectsSection";
 import ResearchSection from "./components/ResearchSection";
 import DecisionGame from "./components/DecisionGame";
+import WorkspaceSection from "./components/WorkspaceSection";
 import VenturesSection from "./components/VenturesSection";
 import CVHighlights from "./components/CVHighlights";
 import ContactSection from "./components/ContactSection";
@@ -47,6 +48,7 @@ export default function App() {
           <DecisionGame />
           <VenturesSection />
           <CVHighlights />
+          <WorkspaceSection />
           <EsportsSection />
           <FaqSection />
           <ContactSection />

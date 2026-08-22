@@ -107,11 +107,12 @@ export default function Navigation({ visible }: { visible: boolean }) {
                 </a>
               </li>
             ))}
-            {/* /desktop/ is a separate page, not a section, so it sits outside
-                navLinks and never participates in scroll-spy. */}
+            {/* Workspace is a section here and also a standalone page; the nav
+                points at the section, and the section links out to the full
+                page for anyone who wants the whole screen. */}
             <li>
               <a
-                href="/desktop/"
+                href="#workspace"
                 className="group relative py-2 text-sm font-medium text-slate-400 transition-colors hover:text-white"
               >
                 Workspace
@@ -190,7 +191,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
                 </motion.a>
               ))}
               <motion.a
-                href="/desktop/"
+                href="#workspace"
                 onClick={() => setMenuOpen(false)}
                 initial={{ opacity: 0, x: -32 }}
                 animate={{ opacity: 1, x: 0 }}
