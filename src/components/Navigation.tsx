@@ -1,12 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { Command, Menu, X } from "lucide-react";
-import { identity, navLinks } from "../data/content";
+import { ChevronDown, Command, Menu, X } from "lucide-react";
+import { identity, navLinks, navPrimaryIds } from "../data/content";
 
 export default function Navigation({ visible }: { visible: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLLIElement>(null);
+
+  const primaryLinks = navLinks.filter((l) => (navPrimaryIds as readonly string[]).includes(l.id));
+  const moreLinks = navLinks.filter((l) => !(navPrimaryIds as readonly string[]).includes(l.id));
+  // Highlight the More button when the section you are looking at lives inside it.
+  const moreActive = moreLinks.some((l) => l.id === active);
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
@@ -43,6 +50,21 @@ export default function Navigation({ visible }: { visible: boolean }) {
     };
   }, [menuOpen]);
 
+  // Close the dropdown on an outside click or Escape, the way a menu should.
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (!moreRef.current?.contains(e.target as Node)) setMoreOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMoreOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [moreOpen]);
+
   const openPalette = () => window.dispatchEvent(new CustomEvent("zh-open-palette"));
 
   return (
@@ -78,20 +100,17 @@ export default function Navigation({ visible }: { visible: boolean }) {
 
           {/* desktop links */}
           {/*
-            Full nav appears at lg, not md. At the md breakpoint (768px) the
-            links collided with the logo and the Hire Me button and pushed the
-            document into horizontal scroll. Tablets get the same overlay menu
-            as phones, which was already built.
+            Full nav appears at lg, not md — at 768px the links collided with
+            the logo and the CTA and pushed the document into horizontal scroll.
+            Tablets and phones get the overlay menu instead.
 
-            The list has since grown to thirteen items (Skills, Decisions,
-            Terminal and Workspace). At lg (1024px) that pushed the Hire Me
-            button clean off the right edge — measured at 1096px in a 1024px
-            viewport — so the full nav now appears at xl instead, and 1024-1279
-            gets the overlay menu. Measured at 1280 and 1440: CTA visible, no
-            overflow, header stays one row.
+            Only six links sit in the bar. Rendering all thirteen made the CTA
+            wrap onto two lines and the monogram overlap the first link, so the
+            rest live behind "More". The mobile menu stays flat: it is a
+            scrolling list, so it has room for everything.
           */}
-          <ul className="hidden items-center gap-4 xl:flex 2xl:gap-6">
-            {navLinks.map((link) => (
+          <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
+            {primaryLinks.map((link) => (
               <li key={link.id}>
                 <a
                   href={`#${link.id}`}
@@ -110,20 +129,59 @@ export default function Navigation({ visible }: { visible: boolean }) {
                 </a>
               </li>
             ))}
-            {/* Workspace is a section here and also a standalone page; the nav
-                points at the section, and the section links out to the full
-                page for anyone who wants the whole screen. */}
-            <li>
-              <a
-                href="#workspace"
-                className="group relative py-2 text-sm font-medium text-slate-400 transition-colors hover:text-white"
+            {/* Everything that does not fit in the bar. Workspace is both a
+                section here and a standalone page; this points at the section,
+                which links out to the full page. */}
+            <li ref={moreRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setMoreOpen((o) => !o)}
+                aria-expanded={moreOpen}
+                aria-haspopup="true"
+                className={`group relative flex items-center gap-1 py-2 text-sm font-medium transition-colors ${
+                  moreActive || moreOpen ? "text-white" : "text-slate-400 hover:text-white"
+                }`}
               >
-                Workspace
+                More
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    moreOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden
+                />
                 <span
                   aria-hidden
-                  className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-gradient-to-r from-indigo-400 to-cyan-400 transition-transform duration-300 group-hover:scale-x-100"
+                  className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-gradient-to-r from-indigo-400 to-cyan-400 transition-transform duration-300 ${
+                    moreActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  }`}
                 />
-              </a>
+              </button>
+
+              {moreOpen && (
+                <motion.ul
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="absolute right-0 top-full z-[80] mt-2 w-52 overflow-hidden rounded-xl border border-white/10 bg-[#0d0f16]/95 p-1.5 shadow-2xl shadow-black/60 backdrop-blur-xl"
+                >
+                  {moreLinks.map((link) => (
+                    <li key={link.id}>
+                      <a
+                        href={`#${link.id}`}
+                        onClick={() => setMoreOpen(false)}
+                        aria-current={active === link.id ? "true" : undefined}
+                        className={`block rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                          active === link.id
+                            ? "bg-white/10 text-white"
+                            : "text-slate-400 hover:bg-white/5 hover:text-white"
+                        }`}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </motion.ul>
+              )}
             </li>
           </ul>
 
@@ -131,20 +189,20 @@ export default function Navigation({ visible }: { visible: boolean }) {
             <button
               type="button"
               onClick={openPalette}
-              className="hidden items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1.5 font-mono text-xs text-slate-400 transition-colors hover:border-white/25 hover:text-white xl:flex"
+              className="hidden items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1.5 font-mono text-xs text-slate-400 transition-colors hover:border-white/25 hover:text-white lg:flex"
               aria-label="Open command palette"
             >
               <Command className="h-3 w-3" aria-hidden />K
             </button>
             <a
               href="#contact"
-              className="hidden rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-2 text-sm font-semibold text-white transition-shadow hover:shadow-[0_0_24px_rgba(99,102,241,0.45)] xl:inline-block"
+              className="hidden rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-2 text-sm font-semibold text-white transition-shadow hover:shadow-[0_0_24px_rgba(99,102,241,0.45)] lg:inline-block"
             >
               Hire Me
             </a>
             <button
               type="button"
-              className="glass p-2 text-white xl:hidden"
+              className="glass p-2 text-white lg:hidden"
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
               aria-expanded={menuOpen}
@@ -163,7 +221,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[75] flex flex-col bg-[#0a0a0f]/95 backdrop-blur-xl xl:hidden"
+            className="fixed inset-0 z-[75] flex flex-col bg-[#0a0a0f]/95 backdrop-blur-xl lg:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
@@ -209,21 +267,11 @@ export default function Navigation({ visible }: { visible: boolean }) {
                 </motion.a>
               ))}
               <motion.a
-                href="#workspace"
-                onClick={() => setMenuOpen(false)}
-                initial={{ opacity: 0, x: -32 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.08 + navLinks.length * 0.07, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="py-1.5 text-2xl font-bold text-white/90 transition-colors hover:gradient-text"
-              >
-                Workspace
-              </motion.a>
-              <motion.a
                 href="#contact"
                 onClick={() => setMenuOpen(false)}
                 initial={{ opacity: 0, x: -32 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.08 + (navLinks.length + 1) * 0.07, duration: 0.4 }}
+                transition={{ delay: 0.08 + navLinks.length * 0.07, duration: 0.4 }}
                 className="mt-4 w-fit rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-6 py-2.5 text-base font-semibold text-white"
               >
                 Hire Me

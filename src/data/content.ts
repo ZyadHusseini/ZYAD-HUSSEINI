@@ -1109,8 +1109,27 @@ export const navLinks = [
   { id: "research", label: "Research" },
   { id: "decisions", label: "Decisions" },
   { id: "ventures", label: "Ventures" },
-  { id: "esports", label: "Esports" },
-  { id: "terminal", label: "Terminal" },
   { id: "cv", label: "CV" },
+  { id: "workspace", label: "Workspace" },
+  { id: "terminal", label: "Terminal" },
+  { id: "esports", label: "Esports" },
   { id: "contact", label: "Contact" },
+] as const;
+
+/**
+ * Ids that stay visible in the top bar. Everything else in navLinks moves into
+ * the "More" dropdown.
+ *
+ * Thirteen top-level links did not fit: the Hire Me button wrapped onto two
+ * lines and the monogram collided with the first link. These six are the ones a
+ * recruiter or client is most likely to want; the rest are still one click away
+ * and all of them stay in the mobile menu, which is a flat scrolling list.
+ */
+export const navPrimaryIds = [
+  "about",
+  "experience",
+  "projects",
+  "research",
+  "ventures",
+  "contact",
 ] as const;
