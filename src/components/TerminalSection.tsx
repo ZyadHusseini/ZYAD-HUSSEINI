@@ -319,7 +319,11 @@ export default function TerminalSection() {
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
-                className="flex-1 bg-transparent text-slate-200 caret-cyan-300 outline-none placeholder:text-slate-600"
+                // iOS Safari zooms the page whenever a focused input has a font-size
+                // below 16px, and never zooms back out. The terminal body is 13px,
+                // so the input alone is bumped to 16px on small screens and returns
+                // to matching the output above sm.
+                className="flex-1 bg-transparent text-base text-slate-200 caret-cyan-300 outline-none placeholder:text-slate-600 sm:text-[13px]"
                 placeholder="type a command…"
               />
             </form>

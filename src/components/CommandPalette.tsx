@@ -225,7 +225,9 @@ export default function CommandPalette() {
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={onInputKey}
                 placeholder="type a command…"
-                className="w-full bg-transparent py-3.5 text-sm text-white placeholder-slate-600 outline-none"
+                // 16px on phones: iOS Safari zooms into any focused input below that
+                // and does not zoom back out.
+                className="w-full bg-transparent py-3.5 text-base text-white placeholder-slate-600 outline-none sm:text-sm"
                 aria-label="Search commands"
               />
             </div>

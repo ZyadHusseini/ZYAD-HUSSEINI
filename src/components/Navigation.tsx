@@ -179,7 +179,22 @@ export default function Navigation({ visible }: { visible: boolean }) {
                 <X className="h-5 w-5" aria-hidden />
               </button>
             </div>
-            <nav aria-label="Mobile" className="flex flex-1 flex-col justify-center gap-2 px-8">
+            {/*
+              The menu must scroll. With thirteen sections plus Workspace and
+              the CTA, the list is taller than a phone viewport — at 375x812 it
+              measured 1012px, leaving the last five items rendered below the
+              fold and unreachable, because the container was overflow:visible.
+
+              justify-center is deliberately not used: centring a flex column
+              that overflows clips the top as well, so the first items would be
+              unreachable too. An auto-margin wrapper centres the list when
+              there is room and simply scrolls when there is not.
+            */}
+            <nav
+              aria-label="Mobile"
+              className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-8 py-4"
+            >
+              <div className="my-auto flex flex-col gap-1">
               {navLinks.map((link, i) => (
                 <motion.a
                   key={link.id}
@@ -188,7 +203,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
                   initial={{ opacity: 0, x: -32 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.08 + i * 0.07, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="py-3 text-4xl font-bold text-white/90 transition-colors hover:gradient-text"
+                  className="py-1.5 text-2xl font-bold text-white/90 transition-colors hover:gradient-text"
                 >
                   {link.label}
                 </motion.a>
@@ -199,7 +214,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
                 initial={{ opacity: 0, x: -32 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.08 + navLinks.length * 0.07, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="py-3 text-4xl font-bold text-white/90 transition-colors hover:gradient-text"
+                className="py-1.5 text-2xl font-bold text-white/90 transition-colors hover:gradient-text"
               >
                 Workspace
               </motion.a>
@@ -209,10 +224,11 @@ export default function Navigation({ visible }: { visible: boolean }) {
                 initial={{ opacity: 0, x: -32 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.08 + (navLinks.length + 1) * 0.07, duration: 0.4 }}
-                className="mt-6 w-fit rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-8 py-3 text-lg font-semibold text-white"
+                className="mt-4 w-fit rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-6 py-2.5 text-base font-semibold text-white"
               >
                 Hire Me
               </motion.a>
+              </div>
             </nav>
             <p className="px-8 pb-10 font-mono text-xs text-slate-500">
               {identity.location} · {identity.email}

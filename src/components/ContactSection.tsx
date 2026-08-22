@@ -46,7 +46,9 @@ function FloatingField({
   const [focused, setFocused] = useState(false);
   const raised = focused || value.length > 0;
   const shared =
-    "peer w-full rounded-xl border border-white/10 bg-white/5 px-4 pb-3 pt-6 text-sm text-white outline-none transition-colors focus:border-indigo-400/60";
+    // text-base on phones rather than text-sm: iOS Safari zooms into any
+    // focused field with a font-size under 16px, and never zooms back out.
+    "peer w-full rounded-xl border border-white/10 bg-white/5 px-4 pb-3 pt-6 text-base text-white outline-none transition-colors focus:border-indigo-400/60 sm:text-sm";
 
   return (
     <div>
