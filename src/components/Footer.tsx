@@ -62,6 +62,9 @@ export default function Footer() {
           <a href="/writing/" className="text-slate-400 transition-colors hover:text-white">
             Writing
           </a>
+          <a href="/desktop/" className="text-slate-400 transition-colors hover:text-white">
+            Workspace
+          </a>
           {writingLinks.map((w) => (
             <a
               key={w.href}

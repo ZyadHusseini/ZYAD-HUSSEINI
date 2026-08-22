@@ -150,6 +150,16 @@ Long-form essays, each at its own URL on the canonical site.
 
 Index: https://www.zyadhusseini.com/writing/
 
+## Workspace (interactive)
+
+An alternative way to browse the same projects, ventures and research: a
+desktop of apps where the visitor first picks a focus (business, data,
+development or marketing) and the relevant case studies appear as openable
+windows. Requires JavaScript; all the underlying content is also on the main
+page and in the essays above.
+
+https://www.zyadhusseini.com/desktop/
+
 ## Profiles
 
 - LinkedIn: https://www.linkedin.com/in/zyadmhr/
