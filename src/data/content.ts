@@ -1106,6 +1106,7 @@ export const navLinks = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "research", label: "Research" },
+  { id: "decisions", label: "Decisions" },
   { id: "ventures", label: "Ventures" },
   { id: "esports", label: "Esports" },
   { id: "cv", label: "CV" },

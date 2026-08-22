@@ -78,12 +78,16 @@ export default function Navigation({ visible }: { visible: boolean }) {
 
           {/* desktop links */}
           {/*
-            Full nav appears at lg, not md. Nine links need ~750px; at the md
-            breakpoint (768px) that collided with the logo and the Hire Me
-            button and pushed the document into horizontal scroll. Tablets get
-            the same overlay menu as phones, which was already built.
+            Full nav appears at lg, not md. At the md breakpoint (768px) the
+            links collided with the logo and the Hire Me button and pushed the
+            document into horizontal scroll. Tablets get the same overlay menu
+            as phones, which was already built.
+
+            The list has since grown to eleven items (Decisions, plus the
+            Workspace page), so the base gap is tightened to gap-4 and the
+            roomier spacing kept for xl. Measured at 1024px: no overflow.
           */}
-          <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
+          <ul className="hidden items-center gap-4 lg:flex xl:gap-6">
             {navLinks.map((link) => (
               <li key={link.id}>
                 <a
@@ -103,6 +107,20 @@ export default function Navigation({ visible }: { visible: boolean }) {
                 </a>
               </li>
             ))}
+            {/* /desktop/ is a separate page, not a section, so it sits outside
+                navLinks and never participates in scroll-spy. */}
+            <li>
+              <a
+                href="/desktop/"
+                className="group relative py-2 text-sm font-medium text-slate-400 transition-colors hover:text-white"
+              >
+                Workspace
+                <span
+                  aria-hidden
+                  className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-gradient-to-r from-indigo-400 to-cyan-400 transition-transform duration-300 group-hover:scale-x-100"
+                />
+              </a>
+            </li>
           </ul>
 
           <div className="flex items-center gap-3">
@@ -172,11 +190,21 @@ export default function Navigation({ visible }: { visible: boolean }) {
                 </motion.a>
               ))}
               <motion.a
+                href="/desktop/"
+                onClick={() => setMenuOpen(false)}
+                initial={{ opacity: 0, x: -32 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.08 + navLinks.length * 0.07, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="py-3 text-4xl font-bold text-white/90 transition-colors hover:gradient-text"
+              >
+                Workspace
+              </motion.a>
+              <motion.a
                 href="#contact"
                 onClick={() => setMenuOpen(false)}
                 initial={{ opacity: 0, x: -32 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.08 + navLinks.length * 0.07, duration: 0.4 }}
+                transition={{ delay: 0.08 + (navLinks.length + 1) * 0.07, duration: 0.4 }}
                 className="mt-6 w-fit rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-8 py-3 text-lg font-semibold text-white"
               >
                 Hire Me
