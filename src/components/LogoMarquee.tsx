@@ -1,4 +1,5 @@
-import { companies } from "../data/content";
+import { companies } from "../data/localized";
+import { t } from "../i18n/ui";
 
 /**
  * Continuous logo strip under the companies carousel.
@@ -19,7 +20,7 @@ export default function LogoMarquee() {
   return (
     <section aria-labelledby="logo-strip-heading" className="relative bg-bg-secondary pb-24 md:pb-32">
       <h2 id="logo-strip-heading" className="sr-only">
-        Companies Zyad Husseini has worked with
+        {t("companiesWorkedWith")}
       </h2>
 
       <div className="mx-auto max-w-6xl px-6">

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { faqs } from "../data/content";
+import { t } from "../i18n/ui";
+import { faqs } from "../data/localized";
 
 
 /**
@@ -21,7 +22,7 @@ export default function FaqSection() {
         aria-hidden
       />
       <div className="relative mx-auto max-w-3xl px-6">
-        <SectionHeading eyebrow="Common Questions" title="About Zyad" />
+        <SectionHeading eyebrow={t("FaqSectionEyebrow")} title={t("FaqSectionTitle")} />
 
         <dl className="mt-14 divide-y divide-white/10 border-y border-white/10">
           {faqs.map((faq, i) => {

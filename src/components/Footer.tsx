@@ -1,5 +1,6 @@
 import { ArrowUp, Github, Instagram, Link, Linkedin, Mail, MessageCircle } from "lucide-react";
-import { identity } from "../data/content";
+import { identity } from "../data/localized";
+import { t } from "../i18n/ui";
 
 /** Mirrors the pages emitted by scripts/build-writing.mjs. */
 const writingLinks = [
@@ -21,7 +22,7 @@ export default function Footer() {
             <span className="absolute h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
           </span>
-          Open to opportunities
+          {t("openToOpportunities")}
         </span>
 
         <div className="flex items-center gap-4">
@@ -60,10 +61,10 @@ export default function Footer() {
             are orphans that the sitemap alone would not get crawled properly. */}
         <nav aria-label="Essays" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
           <a href="/writing/" className="text-slate-400 transition-colors hover:text-white">
-            Writing
+            {t("writing")}
           </a>
           <a href="/desktop/" className="text-slate-400 transition-colors hover:text-white">
-            Workspace
+            {t("workspace")}
           </a>
           {writingLinks.map((w) => (
             <a
@@ -81,7 +82,7 @@ export default function Footer() {
             © {year} <span className="font-medium text-white">{identity.name}</span>
           </p>
           <p className="mt-1 font-mono text-xs text-slate-600">
-            Built with React, Framer Motion &amp; Tailwind
+            {t("builtWith")}
           </p>
         </div>
       </div>

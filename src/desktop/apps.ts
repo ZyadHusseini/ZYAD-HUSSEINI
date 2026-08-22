@@ -2,7 +2,7 @@ import {
   Braces, Building2, Database, LineChart, Mail, PenTool, Rocket, User,
   type LucideIcon,
 } from "lucide-react";
-import { projects, ventures, researchPapers, identity, aboutParagraphs } from "../data/content";
+import { projects, ventures, researchPapers, identity, aboutParagraphs } from "../data/localized";
 
 /**
  * The workspace chooser doubles as the "build my profile" step: picking a

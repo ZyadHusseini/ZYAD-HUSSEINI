@@ -1,7 +1,8 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import SectionHeading from "./SectionHeading";
-import { mainExperience, previousExperience, type JobType } from "../data/content";
+import { t } from "../i18n/ui";
+import { mainExperience, previousExperience, type JobType } from "../data/localized";
 
 const TYPE_BADGE: Record<JobType, string> = {
   "Full-time": "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
@@ -21,7 +22,7 @@ export default function ExperienceSection() {
     <section id="experience" className="relative scroll-mt-20 overflow-hidden py-24 md:py-32">
       <div className="ambient animate-drift-a absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-purple-600/10 blur-3xl" aria-hidden />
       <div className="relative mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="Career Journey" title="Work Experience" />
+        <SectionHeading eyebrow={t("ExperienceSectionEyebrow")} title={t("ExperienceSectionTitle")} />
 
         {/* timeline */}
         <div ref={timelineRef} className="relative mt-20">

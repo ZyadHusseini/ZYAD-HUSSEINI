@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, RotateCcw, X } from "lucide-react";
 import SectionHeading from "./SectionHeading";
+import { t } from "../i18n/ui";
 import { scenarios } from "../data/scenarios";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -52,7 +53,7 @@ export default function DecisionGame() {
         aria-hidden
       />
       <div className="relative mx-auto max-w-3xl px-6">
-        <SectionHeading eyebrow="Try It Yourself" title="Make The Call" />
+        <SectionHeading eyebrow={t("decisionsEyebrow")} title={t("decisionsTitle")} />
 
         <motion.p
           initial={{ opacity: 0, y: 24 }}
@@ -61,8 +62,7 @@ export default function DecisionGame() {
           transition={{ duration: 0.6, ease: EASE }}
           className="mx-auto mt-8 max-w-2xl text-center leading-relaxed text-slate-400"
         >
-          Three real decisions from published work. Pick what you would have done, then
-          see what actually happened — every outcome links to the paper it came from.
+          {t("decisionsIntro")}
         </motion.p>
 
         {/* Progress */}
@@ -167,7 +167,7 @@ export default function DecisionGame() {
                 transition={{ duration: 0.4, delay: 0.15, ease: EASE }}
                 className="mt-6 rounded-xl border border-white/10 bg-white/[0.04] p-5"
               >
-                <p className="text-sm font-semibold text-white">What I actually did</p>
+                <p className="text-sm font-semibold text-white">{t("whatIDid")}</p>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">{scenario.outcome}</p>
                 <p className="mt-3 text-sm leading-relaxed text-slate-400">{scenario.lesson}</p>
                 <a
@@ -190,7 +190,7 @@ export default function DecisionGame() {
                   onClick={() => setStep(step + 1)}
                   className="glass inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:border-cyan-400/50"
                 >
-                  Next decision
+                  {t("nextDecision")}
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </button>
               )}
@@ -221,13 +221,13 @@ export default function DecisionGame() {
                 className="glass inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:text-white"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden />
-                Play again
+                {t("playAgain")}
               </button>
               <a
                 href="#contact"
                 className="glass inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:border-cyan-400/50"
               >
-                Get in touch
+                {t("getInTouch")}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </a>
             </div>

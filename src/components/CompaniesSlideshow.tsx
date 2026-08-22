@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { companies } from "../data/content";
+import { t } from "../i18n/ui";
+import { companies } from "../data/localized";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const SLIDE_MS = 6000;
@@ -60,7 +61,7 @@ export default function CompaniesSlideshow() {
   return (
     <section id="companies" className="relative scroll-mt-20 overflow-hidden bg-bg-secondary py-24 md:py-32">
       <div className="relative mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="Where I've Worked" title="Companies" />
+        <SectionHeading eyebrow={t("CompaniesSlideshowEyebrow")} title={t("CompaniesSlideshowTitle")} />
 
         <div
           ref={regionRef}

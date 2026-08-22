@@ -1,7 +1,9 @@
 import { useEffect, useState, useRef } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ChevronDown, Command, Menu, X } from "lucide-react";
-import { identity, navLinks, navPrimaryIds } from "../data/content";
+import { identity, navLinks, navPrimaryIds } from "../data/localized";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { t } from "../i18n/ui";
 
 export default function Navigation({ visible }: { visible: boolean }) {
   const [scrolled, setScrolled] = useState(false);
@@ -92,7 +94,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
         >
           <a
             href="/"
-            aria-label="Zyad Husseini — back to top"
+            aria-label={t("backToTop")}
             className="text-xl font-extrabold tracking-tight gradient-text"
           >
             {identity.monogram}
@@ -142,7 +144,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
                   moreActive || moreOpen ? "text-white" : "text-slate-400 hover:text-white"
                 }`}
               >
-                More
+                {t("more")}
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${
                     moreOpen ? "rotate-180" : ""
@@ -186,6 +188,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
           </ul>
 
           <div className="flex items-center gap-3">
+            <LanguageSwitcher />
             <button
               type="button"
               onClick={openPalette}
@@ -198,13 +201,13 @@ export default function Navigation({ visible }: { visible: boolean }) {
               href="#contact"
               className="hidden rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-2 text-sm font-semibold text-white transition-shadow hover:shadow-[0_0_24px_rgba(99,102,241,0.45)] lg:inline-block"
             >
-              Hire Me
+              {t("hireMe")}
             </a>
             <button
               type="button"
               className="glass p-2 text-white lg:hidden"
               onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
+              aria-label={t("openMenu")}
               aria-expanded={menuOpen}
             >
               <Menu className="h-5 w-5" aria-hidden />
@@ -232,7 +235,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
                 type="button"
                 className="glass p-2 text-white"
                 onClick={() => setMenuOpen(false)}
-                aria-label="Close menu"
+                aria-label={t("closeMenu")}
               >
                 <X className="h-5 w-5" aria-hidden />
               </button>
@@ -274,7 +277,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
                 transition={{ delay: 0.08 + navLinks.length * 0.07, duration: 0.4 }}
                 className="mt-4 w-fit rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-6 py-2.5 text-base font-semibold text-white"
               >
-                Hire Me
+                {t("hireMe")}
               </motion.a>
               </div>
             </nav>

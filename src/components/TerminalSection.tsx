@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
+import { t } from "../i18n/ui";
 import {
   identity, projects, skills, mainExperience, previousExperience,
   researchPapers, ventures, education, esports,
-} from "../data/content";
+} from "../data/localized";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -256,7 +257,7 @@ export default function TerminalSection() {
         aria-hidden
       />
       <div className="relative mx-auto max-w-3xl px-6">
-        <SectionHeading eyebrow="For The Curious" title="The Terminal" />
+        <SectionHeading eyebrow={t("terminalEyebrow")} title={t("terminalTitle")} />
 
         <motion.p
           initial={{ opacity: 0, y: 24 }}
@@ -265,11 +266,10 @@ export default function TerminalSection() {
           transition={{ duration: 0.6, ease: EASE }}
           className="mx-auto mt-8 max-w-2xl text-center leading-relaxed text-slate-400"
         >
-          Everything on this page, reachable by typing. Start with{" "}
+          {t("terminalIntroA")}{" "}
           <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-cyan-300">help</code>{" "}
-          — or go straight to{" "}
-          <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-cyan-300">why-hire-zyad</code>.
-          A few commands aren't listed.
+          {t("terminalIntroB")}{" "}
+          <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-cyan-300">why-hire-zyad</code>{t("terminalIntroC")}
         </motion.p>
 
         <motion.div
@@ -314,7 +314,7 @@ export default function TerminalSection() {
                 value={value}
                 onChange={(e) => setValue(e.target.value)}
                 onKeyDown={onKeyDown}
-                aria-label="Terminal input — type a command such as help"
+                aria-label={t("terminalInputLabel")}
                 autoComplete="off"
                 autoCapitalize="none"
                 autoCorrect="off"
@@ -324,7 +324,7 @@ export default function TerminalSection() {
                 // so the input alone is bumped to 16px on small screens and returns
                 // to matching the output above sm.
                 className="flex-1 bg-transparent text-base text-slate-200 caret-cyan-300 outline-none placeholder:text-slate-600 sm:text-[13px]"
-                placeholder="type a command…"
+                placeholder={t("typeACommand")}
               />
             </form>
           </div>

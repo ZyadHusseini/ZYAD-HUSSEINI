@@ -14,6 +14,8 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         desktop: resolve(__dirname, "desktop/index.html"),
+        fr: resolve(__dirname, "fr/index.html"),
+        ar: resolve(__dirname, "ar/index.html"),
       },
     },
   },

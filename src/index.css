@@ -66,3 +66,46 @@
     background-size: 50px 50px;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Right-to-left                                                       */
+/* ------------------------------------------------------------------ */
+/*
+  Flex and grid flip on their own under dir="rtl"; absolute offsets and
+  transform-based animations do not, because left/right and translateX are
+  physical rather than logical. These rules cover the cases that would
+  otherwise read as broken on the Arabic page.
+*/
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .glass {
+  letter-spacing: normal; /* tracking tuned for Latin caps hurts Arabic */
+}
+
+/* The marquee scrolls left by design; under RTL it must scroll the other way
+   or it reads as running backwards against the text. */
+[dir="rtl"] .animate-marquee {
+  animation-direction: reverse;
+}
+
+/* Ambient orbs are positioned with physical offsets purely for composition.
+   Mirroring them keeps the visual balance rather than stacking them all on
+   one side once the content flips. */
+[dir="rtl"] .ambient {
+  transform: scaleX(-1);
+}
+
+/* Numerals, code, emails and tool names stay left-to-right inside Arabic
+   sentences — otherwise "0.95" and "zyadhusseini.com" render reversed. */
+[dir="rtl"] code,
+[dir="rtl"] .font-mono {
+  direction: ltr;
+  unicode-bidi: embed;
+  text-align: start;
+}
+
+/* Arabic has no capital forms, so uppercase transforms are inert at best and
+   the tracking that goes with them just spaces the letters wrongly. */
+[dir="rtl"] .uppercase {
+  text-transform: none;
+  letter-spacing: normal;
+}

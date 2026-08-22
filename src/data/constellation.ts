@@ -1,4 +1,4 @@
-import { projects, type Project } from "./content";
+import { projects, type Project } from "./localized";
 
 /**
  * Skill nodes for the constellation.

@@ -15,7 +15,8 @@ import {
   Send,
 } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { identity } from "../data/content";
+import { t } from "../i18n/ui";
+import { identity } from "../data/localized";
 import { useToast } from "./Toast";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -162,7 +163,7 @@ export default function ContactSection() {
     <section id="contact" className="relative scroll-mt-20 overflow-hidden bg-bg-secondary py-24 md:py-32">
       <div className="ambient animate-drift-a absolute left-0 top-0 h-96 w-96 rounded-full bg-indigo-600/10 blur-3xl" aria-hidden />
       <div className="relative mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="Get In Touch" title="Let's Work Together" />
+        <SectionHeading eyebrow={t("ContactSectionEyebrow")} title={t("ContactSectionTitle")} />
 
         <div className="mt-16 grid gap-12 lg:grid-cols-2">
           {/* left — info */}

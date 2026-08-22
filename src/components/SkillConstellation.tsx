@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
-import { projects } from "../data/content";
+import { t } from "../i18n/ui";
+import { projects } from "../data/localized";
 import { liveSkillNodes, projectsForSkill, skillsForProject } from "../data/constellation";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -88,7 +89,7 @@ export default function SkillConstellation() {
         aria-hidden
       />
       <div className="relative mx-auto max-w-5xl px-6">
-        <SectionHeading eyebrow="How It Connects" title="Skill Constellation" />
+        <SectionHeading eyebrow={t("constellationEyebrow")} title={t("constellationTitle")} />
 
         <motion.p
           initial={{ opacity: 0, y: 24 }}
@@ -97,8 +98,7 @@ export default function SkillConstellation() {
           transition={{ duration: 0.6, ease: EASE }}
           className="mx-auto mt-8 max-w-2xl text-center leading-relaxed text-slate-400"
         >
-          Inner ring is skills, outer ring is projects, and every line is a project that
-          actually used that skill. Pick any node to light up its connections.
+          {t("constellationIntro")}
         </motion.p>
 
         {/* Chips are the real control: they are reachable by keyboard, readable
@@ -134,7 +134,7 @@ export default function SkillConstellation() {
               onClick={() => setSelected(null)}
               className="rounded-full border border-white/10 px-3.5 py-1.5 text-sm text-slate-500 transition-colors hover:text-white"
             >
-              Clear
+              {t("clear")}
             </button>
           )}
         </motion.div>
@@ -230,8 +230,7 @@ export default function SkillConstellation() {
         <div className="glass mx-auto mt-8 max-w-2xl p-6">
           {!selected && (
             <p className="text-center text-sm leading-relaxed text-slate-400">
-              Nothing selected — every connection is shown. Choose a skill above, or tap a
-              node, to see only the projects that used it.
+              {t("nothingSelected")}
             </p>
           )}
 

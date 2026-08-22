@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Building2, Download, Quote } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { researchPapers } from "../data/content";
+import { t } from "../i18n/ui";
+import { researchPapers } from "../data/localized";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -18,7 +19,7 @@ export default function ResearchSection() {
       />
 
       <div className="relative mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="Published Work" title="Research" />
+        <SectionHeading eyebrow={t("ResearchSectionEyebrow")} title={t("ResearchSectionTitle")} />
 
         <div className="mt-16 space-y-10">
           {researchPapers.map((paper) => (

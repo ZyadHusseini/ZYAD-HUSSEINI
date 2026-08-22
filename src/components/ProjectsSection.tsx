@@ -8,7 +8,8 @@ import {
 } from "framer-motion";
 import { X } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { projectFilters, projects, type Project } from "../data/content";
+import { t } from "../i18n/ui";
+import { projectFilters, projects, type Project } from "../data/localized";
 
 type FilterId = (typeof projectFilters)[number]["id"];
 
@@ -185,7 +186,7 @@ export default function ProjectsSection() {
     <section id="projects" className="relative scroll-mt-20 overflow-hidden bg-bg-secondary py-24 md:py-32">
       <div className="ambient animate-drift-c absolute bottom-0 right-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" aria-hidden />
       <div className="relative mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="My Work" title="Featured Projects" />
+        <SectionHeading eyebrow={t("ProjectsSectionEyebrow")} title={t("ProjectsSectionTitle")} />
 
         {/* filter pills */}
         <div className="mt-12 flex flex-wrap justify-center gap-3" role="group" aria-label="Filter projects">

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, LayoutGrid, Shuffle } from "lucide-react";
 import AppWindow, { type WindowState } from "./Window";
 import { allApps, appsFor, workspaces, type DesktopApp, type WorkspaceId } from "./apps";
-import { identity } from "../data/content";
+import { identity } from "../data/localized";
 
 const MOBILE_QUERY = "(max-width: 767px)";
 

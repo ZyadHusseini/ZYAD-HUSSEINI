@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, LayoutGrid, Maximize2, Shuffle } from "lucide-react";
 import SectionHeading from "./SectionHeading";
+import { t } from "../i18n/ui";
 import AppWindow, { type WindowState } from "../desktop/Window";
 import { allApps, appsFor, workspaces, type DesktopApp, type WorkspaceId } from "../desktop/apps";
 
@@ -85,7 +86,7 @@ export default function WorkspaceSection() {
         aria-hidden
       />
       <div className="relative mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="Explore It Your Way" title="The Workspace" />
+        <SectionHeading eyebrow={t("workspaceEyebrow")} title={t("workspaceTitle")} />
 
         <motion.p
           initial={{ opacity: 0, y: 24 }}
@@ -94,8 +95,7 @@ export default function WorkspaceSection() {
           transition={{ duration: 0.6, ease: EASE }}
           className="mx-auto mt-8 max-w-2xl text-center leading-relaxed text-slate-400"
         >
-          Pick what you care about and the desktop loads only the relevant work. Open the
-          case studies as windows — drag them, stack them, close them.
+          {t("workspaceIntro")}
         </motion.p>
 
         <motion.div
@@ -124,7 +124,7 @@ export default function WorkspaceSection() {
                     className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
                   >
                     <Shuffle className="h-3 w-3" aria-hidden />
-                    <span className="hidden sm:inline">Surprise me</span>
+                    <span className="hidden sm:inline">{t("surpriseMe")}</span>
                   </button>
                   <button
                     type="button"
@@ -135,7 +135,7 @@ export default function WorkspaceSection() {
                     className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
                   >
                     <LayoutGrid className="h-3 w-3" aria-hidden />
-                    <span className="hidden sm:inline">Switch</span>
+                    <span className="hidden sm:inline">{t("switchWorkspace")}</span>
                   </button>
                 </>
               )}
@@ -144,7 +144,7 @@ export default function WorkspaceSection() {
                 className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
               >
                 <Maximize2 className="h-3 w-3" aria-hidden />
-                <span className="hidden sm:inline">Full page</span>
+                <span className="hidden sm:inline">{t("fullPage")}</span>
               </a>
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function WorkspaceSection() {
             {!workspace ? (
               <div className="flex h-full flex-col items-center justify-center px-6 py-8">
                 <p className="text-center text-base font-semibold text-white">
-                  What are you here for?
+                  {t("whatAreYouHereFor")}
                 </p>
                 <p className="mt-2 max-w-sm text-center text-sm text-slate-400">
                   Your answer decides which of the {allApps.length} apps show up.
@@ -271,7 +271,7 @@ export default function WorkspaceSection() {
             href="/desktop/"
             className="inline-flex items-center gap-1.5 font-medium text-cyan-300 transition-colors hover:text-cyan-200"
           >
-            Open the full-screen workspace
+            {t("openFullWorkspace")}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </a>
         </p>

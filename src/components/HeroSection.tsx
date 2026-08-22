@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Github, Link, Linkedin, Mail } from "lucide-react";
-import { identity } from "../data/content";
+import { identity } from "../data/localized";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 

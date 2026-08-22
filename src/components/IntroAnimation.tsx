@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { identity } from "../data/content";
+import { identity } from "../data/localized";
 import { markIntroPlayed } from "../lib/introFlag";
 
 const EASE = [0.22, 1, 0.36, 1] as const;

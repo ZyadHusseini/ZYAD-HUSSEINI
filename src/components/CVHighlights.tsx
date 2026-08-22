@@ -10,7 +10,8 @@ import {
   Languages,
 } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { credentials, education, identity, languages } from "../data/content";
+import { t } from "../i18n/ui";
+import { credentials, education, identity, languages } from "../data/localized";
 
 const TABS = [
   { id: "education", label: "Education", icon: GraduationCap },
@@ -106,7 +107,7 @@ export default function CVHighlights() {
       </div>
 
       <div className="relative mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="Curriculum Vitae" title="My Qualifications" />
+        <SectionHeading eyebrow={t("CVHighlightsEyebrow")} title={t("CVHighlightsTitle")} />
 
         {/* tabs */}
         <div

@@ -18,7 +18,7 @@ import {
   User,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { identity } from "../data/content";
+import { identity } from "../data/localized";
 import { useToast } from "./Toast";
 
 interface Command {

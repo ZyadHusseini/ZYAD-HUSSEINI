@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { MapPin, Target } from "lucide-react";
 import SectionHeading from "./SectionHeading";
+import { t } from "../i18n/ui";
 import {
   aboutParagraphs,
   identity,
@@ -9,7 +10,7 @@ import {
   stats,
   type Accent,
   type TextSegment,
-} from "../data/content";
+} from "../data/localized";
 
 const ACCENT_CLASS: Record<Accent, string> = {
   indigo: "text-indigo-400",
@@ -152,7 +153,7 @@ export default function AboutSection() {
     <section id="about" className="relative scroll-mt-20 overflow-hidden bg-bg-secondary py-24 md:py-32">
       <div className="ambient animate-drift-b absolute right-0 top-0 h-96 w-96 rounded-full bg-indigo-600/10 blur-3xl" aria-hidden />
       <div className="relative mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="Get To Know Me" title="About Me" />
+        <SectionHeading eyebrow={t("AboutSectionEyebrow")} title={t("AboutSectionTitle")} />
 
         <div className="mt-16 grid gap-16 lg:grid-cols-2">
           {/* left — story + stats */}

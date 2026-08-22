@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { ventures, venturesIntro } from "../data/content";
+import { t } from "../i18n/ui";
+import { ventures, venturesIntro } from "../data/localized";
 
 export default function VenturesSection() {
   return (
@@ -10,7 +11,7 @@ export default function VenturesSection() {
       <div className="ambient animate-drift-c absolute bottom-0 left-0 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl" aria-hidden />
 
       <div className="relative mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="What I'm Building" title="Ventures & Startups" />
+        <SectionHeading eyebrow={t("VenturesSectionEyebrow")} title={t("VenturesSectionTitle")} />
 
         <motion.p
           initial={{ opacity: 0, y: 24 }}

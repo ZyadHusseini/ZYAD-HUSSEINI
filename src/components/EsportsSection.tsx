@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Gamepad2, Play, Swords, Trophy } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { esports, type EsportsClip } from "../data/content";
+import { t } from "../i18n/ui";
+import { esports, type EsportsClip } from "../data/localized";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -128,7 +129,7 @@ export default function EsportsSection() {
         aria-hidden
       />
       <div className="relative mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="Outside The Data" title="Esports" />
+        <SectionHeading eyebrow={t("EsportsSectionEyebrow")} title={t("EsportsSectionTitle")} />
 
         <motion.div
           initial={{ opacity: 0, y: 32 }}
