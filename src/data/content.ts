@@ -364,6 +364,7 @@ export const projectFilters = [
   { id: "analytics", label: "Analytics" },
   { id: "development", label: "Development" },
   { id: "research", label: "Research" },
+  { id: "decisions", label: "Decisions" },
   { id: "esports", label: "Esports" },
 ] as const;
 

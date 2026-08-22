@@ -9,6 +9,7 @@ import CompaniesSlideshow from "./components/CompaniesSlideshow";
 import ExperienceSection from "./components/ExperienceSection";
 import ProjectsSection from "./components/ProjectsSection";
 import ResearchSection from "./components/ResearchSection";
+import DecisionGame from "./components/DecisionGame";
 import VenturesSection from "./components/VenturesSection";
 import CVHighlights from "./components/CVHighlights";
 import ContactSection from "./components/ContactSection";
@@ -43,6 +44,7 @@ export default function App() {
           <ExperienceSection />
           <ProjectsSection />
           <ResearchSection />
+          <DecisionGame />
           <VenturesSection />
           <CVHighlights />
           <EsportsSection />
