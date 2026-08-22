@@ -83,11 +83,14 @@ export default function Navigation({ visible }: { visible: boolean }) {
             document into horizontal scroll. Tablets get the same overlay menu
             as phones, which was already built.
 
-            The list has since grown to eleven items (Decisions, plus the
-            Workspace page), so the base gap is tightened to gap-4 and the
-            roomier spacing kept for xl. Measured at 1024px: no overflow.
+            The list has since grown to thirteen items (Skills, Decisions,
+            Terminal and Workspace). At lg (1024px) that pushed the Hire Me
+            button clean off the right edge — measured at 1096px in a 1024px
+            viewport — so the full nav now appears at xl instead, and 1024-1279
+            gets the overlay menu. Measured at 1280 and 1440: CTA visible, no
+            overflow, header stays one row.
           */}
-          <ul className="hidden items-center gap-4 lg:flex xl:gap-6">
+          <ul className="hidden items-center gap-4 xl:flex 2xl:gap-6">
             {navLinks.map((link) => (
               <li key={link.id}>
                 <a
@@ -128,20 +131,20 @@ export default function Navigation({ visible }: { visible: boolean }) {
             <button
               type="button"
               onClick={openPalette}
-              className="hidden items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1.5 font-mono text-xs text-slate-400 transition-colors hover:border-white/25 hover:text-white lg:flex"
+              className="hidden items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1.5 font-mono text-xs text-slate-400 transition-colors hover:border-white/25 hover:text-white xl:flex"
               aria-label="Open command palette"
             >
               <Command className="h-3 w-3" aria-hidden />K
             </button>
             <a
               href="#contact"
-              className="hidden rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-2 text-sm font-semibold text-white transition-shadow hover:shadow-[0_0_24px_rgba(99,102,241,0.45)] lg:inline-block"
+              className="hidden rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-2 text-sm font-semibold text-white transition-shadow hover:shadow-[0_0_24px_rgba(99,102,241,0.45)] xl:inline-block"
             >
               Hire Me
             </a>
             <button
               type="button"
-              className="glass p-2 text-white lg:hidden"
+              className="glass p-2 text-white xl:hidden"
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
               aria-expanded={menuOpen}
@@ -160,7 +163,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[75] flex flex-col bg-[#0a0a0f]/95 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-[75] flex flex-col bg-[#0a0a0f]/95 backdrop-blur-xl xl:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Menu"

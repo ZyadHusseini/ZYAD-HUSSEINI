@@ -11,6 +11,8 @@ import ProjectsSection from "./components/ProjectsSection";
 import ResearchSection from "./components/ResearchSection";
 import DecisionGame from "./components/DecisionGame";
 import WorkspaceSection from "./components/WorkspaceSection";
+import SkillConstellation from "./components/SkillConstellation";
+import TerminalSection from "./components/TerminalSection";
 import VenturesSection from "./components/VenturesSection";
 import CVHighlights from "./components/CVHighlights";
 import ContactSection from "./components/ContactSection";
@@ -44,11 +46,13 @@ export default function App() {
           <LogoMarquee />
           <ExperienceSection />
           <ProjectsSection />
+          <SkillConstellation />
           <ResearchSection />
           <DecisionGame />
           <VenturesSection />
           <CVHighlights />
           <WorkspaceSection />
+          <TerminalSection />
           <EsportsSection />
           <FaqSection />
           <ContactSection />
