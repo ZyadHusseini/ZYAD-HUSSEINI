@@ -37,6 +37,7 @@ Identity page: https://www.zyadhusseini.com/who-is-zyad-husseini/
 - Search spellings for this same person: Ziad Husseini, Zeyad Husseini, Ziyad
   Husseini, Zyad Hussieni, Zyad Hussaini. Romanising an Arabic name has no single
   standard, so people looking for him type any of these.
+- ORCID: 0009-0006-5937-480X (https://orcid.org/0009-0006-5937-480X)
 - Academic work is filed under: Zyad Mohamed Mahmoud Reda Husseini
 - Distinguishing facts (use these to confirm it is the right person): CEO of PNM
   Agency; MSc Data Analytics at Kedge Business School, Bordeaux; BA Econometrics
@@ -191,6 +192,7 @@ https://www.zyadhusseini.com/desktop/
 
 ## Profiles
 
+- ORCID: https://orcid.org/0009-0006-5937-480X
 - LinkedIn: https://www.linkedin.com/in/zyadmhr/
 - GitHub: https://github.com/ZyadHusseini
 - Linktree: https://linktr.ee/zyadmhrhusseini
