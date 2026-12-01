@@ -108,6 +108,9 @@ export default function ContactSection() {
   const toast = useToast();
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Partial<Record<Field["id"], string>>>({});
+  const [sending, setSending] = useState(false);
+  /** Honeypot. Hidden from people, irresistible to form bots. */
+  const [honeypot, setHoneypot] = useState("");
 
   const copyEmail = async (address: string) => {
     try {
@@ -118,7 +121,15 @@ export default function ContactSection() {
     }
   };
 
-  const submit = (e: FormEvent) => {
+  /**
+   * Posts the message to /api/contact, which sends it through Resend.
+   *
+   * This used to hand off to mailto:, which silently does nothing for anyone
+   * without a configured desktop mail client — most phone visitors and most
+   * webmail users. If the request fails the mailto: path is offered as a
+   * fallback rather than losing the message the visitor just typed.
+   */
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     const next: typeof errors = {};
     if (!values.name.trim()) next.name = "Please tell me your name.";
@@ -128,6 +139,32 @@ export default function ContactSection() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
+    setSending(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...values, website: honeypot }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+
+      if (res.ok) {
+        toast("Message sent — I'll reply to " + values.email);
+        setValues({ name: "", email: "", message: "" });
+        return;
+      }
+      toast(data.error ?? "Couldn't send that. Opening your email app instead…");
+      openMailClient();
+    } catch {
+      toast("Network problem. Opening your email app instead…");
+      openMailClient();
+    } finally {
+      setSending(false);
+    }
+  };
+
+  /** Last resort so a typed message is never simply lost. */
+  const openMailClient = () => {
     const subject = encodeURIComponent(`Portfolio contact — ${values.name}`);
     const body = encodeURIComponent(`${values.message}\n\n— ${values.name} (${values.email})`);
     window.location.href = `mailto:${identity.email}?subject=${subject}&body=${body}`;
@@ -258,7 +295,7 @@ export default function ContactSection() {
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             onSubmit={submit}
             noValidate
-            className="space-y-5"
+            className="relative space-y-5"
           >
             {FIELDS.map((field) => (
               <FloatingField
@@ -269,16 +306,30 @@ export default function ContactSection() {
                 onChange={(v) => setValues((prev) => ({ ...prev, [field.id]: v }))}
               />
             ))}
+            {/* Not display:none — some bots skip hidden inputs. Kept in the
+                layout but visually removed and out of the tab order. */}
+            <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+              <label htmlFor="website">Leave this field empty</label>
+              <input
+                id="website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-8 py-3.5 font-semibold text-white transition-shadow hover:shadow-[0_0_32px_rgba(99,102,241,0.5)]"
+              disabled={sending}
+              className="flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-8 py-3.5 font-semibold text-white transition-shadow hover:shadow-[0_0_32px_rgba(99,102,241,0.5)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Send className="h-4 w-4" aria-hidden />
-              Send Message
+              {sending ? "Sending…" : "Send Message"}
             </button>
             <p className="text-center text-xs text-slate-500">
-              Submitting opens your email app with the message pre-filled — nothing is sent to a
-              server.
+              Sent straight to my inbox — I reply to the address you give.
             </p>
           </motion.form>
         </div>

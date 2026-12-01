@@ -54,11 +54,10 @@ export const identity = {
   github: "https://github.com/ZyadHusseini",
   linktree: "https://linktr.ee/zyadmhrhusseini",
   instagram: "https://www.instagram.com/Electro_zyad",
-  /** The Linktree publishes this as phone=1044438885, i.e. the Egyptian
-   *  mobile 010 4443 8885 without its +20 country code. wa.me requires
-   *  full international format, so the country code is restored here. */
-  whatsapp: "https://wa.me/201044438885",
-  whatsappDisplay: "+20 104 443 8885",
+  /** Single published contact number. wa.me needs full international
+   *  format with no plus sign or spaces. */
+  whatsapp: "https://wa.me/201555455607",
+  whatsappDisplay: "+20 155 545 5607",
   /** Swap this file for a square headshot >=1200x1200, then re-run
    *  `python3 scripts/make-og-image.py` to rebuild the social card. */
   photo: "/assets/zyad-husseini.jpg",

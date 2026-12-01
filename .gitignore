@@ -4,3 +4,8 @@ dist
 *.local
 .impeccable
 .gstack/
+
+# Local secrets — never commit
+.env
+.env.local
+.env*.local
