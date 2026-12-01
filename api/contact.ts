@@ -31,8 +31,18 @@ interface Res {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX = { name: 120, email: 200, message: 5000 } as const;
 const TO = "zyadmhrhusseini@aucegypt.edu";
-/** Resend only sends from a verified domain; this shared sender always works. */
-const FROM = process.env.CONTACT_FROM || "Portfolio <onboarding@resend.dev>";
+/**
+ * Sender address.
+ *
+ * Must be on a domain verified in Resend. The shared onboarding@resend.dev
+ * sender keeps the account in test mode, where Resend refuses any recipient
+ * except the account owner's own address — which is why the first deployed
+ * version returned 502 on every real submission.
+ *
+ * pnmagency.com is verified on this account. Override once zyadhusseini.com is
+ * verified too, by setting CONTACT_FROM in Vercel.
+ */
+const FROM = process.env.CONTACT_FROM || "Portfolio <portfolio@pnmagency.com>";
 
 const str = (v: unknown, max: number): string =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
