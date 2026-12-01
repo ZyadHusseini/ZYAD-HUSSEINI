@@ -47,7 +47,7 @@ export const identity = {
   email: "zyadmhrhusseini@aucegypt.edu",
   /** Company-domain address published on the Linktree. */
   businessEmail: "zmr@pnmico.com",
-  phones: ["+33 07 68 87 98 41", "+20 100 222 4134"],
+  phones: ["+20 155 545 5607"],
   // www + trailing slash to match the sameAs value in index.html's JSON-LD
   // exactly and skip LinkedIn's redirect from the bare-domain form.
   linkedin: "https://www.linkedin.com/in/zyadmhr/",

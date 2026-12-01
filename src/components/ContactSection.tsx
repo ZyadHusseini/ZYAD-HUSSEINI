@@ -19,6 +19,9 @@ import { t } from "../i18n/ui";
 import { identity } from "../data/localized";
 import { useToast } from "./Toast";
 
+/** Give up on the API well before the gateway does. */
+const SEND_TIMEOUT_MS = 15_000;
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface Field {
@@ -141,11 +144,17 @@ export default function ContactSection() {
 
     setSending(true);
     try {
+      // Hard client-side deadline. A misconfigured function can accept the
+      // connection and never answer, which left the button reading "Sending…"
+      // indefinitely with no way out.
+      const abort = new AbortController();
+      const timer = window.setTimeout(() => abort.abort(), SEND_TIMEOUT_MS);
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ ...values, website: honeypot }),
-      });
+        signal: abort.signal,
+      }).finally(() => window.clearTimeout(timer));
       const data = (await res.json().catch(() => ({}))) as { error?: string };
 
       if (res.ok) {

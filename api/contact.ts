@@ -1,107 +1,133 @@
 /**
- * Contact form handler — Vercel serverless function.
+ * Contact form handler — Vercel serverless function (Node runtime).
  *
- * The form used to hand off to mailto:, which fails for anyone without a
- * configured desktop mail client. That is most visitors on a phone and nearly
- * everyone using webmail, so a sizeable share of messages were simply never
- * sendable. This posts the message through Resend instead.
+ * The form used to hand off to mailto:, which fails silently for anyone
+ * without a configured desktop mail client — most phone visitors and most
+ * webmail users. This posts the message through Resend instead.
  *
- * RESEND_API_KEY is read from the environment and never committed: this repo is
- * public, and a key in git history stays compromised even after it is deleted.
+ * Uses the (req, res) signature rather than web-standard Request/Response.
+ * A Vite project has no framework adapter, so Vercel runs this on the Node
+ * runtime: a handler returning a Response never writes to the socket and the
+ * request hangs until the gateway times out, which is exactly how the first
+ * version failed.
+ *
+ * RESEND_API_KEY comes from the environment and is never committed — this
+ * repository is public, and a key in git history stays compromised after
+ * deletion.
  */
 
-interface ContactPayload {
-  name?: unknown;
-  email?: unknown;
-  message?: unknown;
-  /** Honeypot: real people never fill a field they cannot see. */
-  website?: unknown;
+/** Minimal structural types, so this needs no @vercel/node dependency. */
+interface Req {
+  method?: string;
+  body?: unknown;
+  on?: (event: string, cb: (chunk?: unknown) => void) => void;
+}
+interface Res {
+  status: (code: number) => Res;
+  json: (body: unknown) => void;
+  setHeader: (name: string, value: string) => void;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX = { name: 120, email: 200, message: 5000 } as const;
 const TO = "zyadmhrhusseini@aucegypt.edu";
-/** Resend only accepts a verified sender; onboarding@resend.dev always works. */
-const FROM = process.env.CONTACT_FROM ?? "Portfolio <onboarding@resend.dev>";
+/** Resend only sends from a verified domain; this shared sender always works. */
+const FROM = process.env.CONTACT_FROM || "Portfolio <onboarding@resend.dev>";
 
 const str = (v: unknown, max: number): string =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
 
-/** Strips CR/LF so a crafted name cannot inject extra email headers. */
+/** Strips CR/LF so a crafted value cannot inject extra mail headers. */
 const headerSafe = (v: string): string => v.replace(/[\r\n]+/g, " ");
 
 const escapeHtml = (v: string): string =>
-  v.replace(/[&<>"']/g, (c) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!,
+  v.replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!,
   );
 
-export default async function handler(req: Request): Promise<Response> {
-  const json = (body: unknown, status: number) =>
-    new Response(JSON.stringify(body), {
-      status,
-      headers: { "content-type": "application/json" },
-    });
+/** Vercel parses JSON bodies, but not on every content-type — fall back. */
+function readBody(req: Req): Record<string, unknown> {
+  if (req.body && typeof req.body === "object") return req.body as Record<string, unknown>;
+  if (typeof req.body === "string") {
+    try {
+      return JSON.parse(req.body) as Record<string, unknown>;
+    } catch {
+      return {};
+    }
+  }
+  return {};
+}
 
-  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+export default async function handler(req: Req, res: Res) {
+  if (req.method !== "POST") {
+    res.status(405).json({ error: "Method not allowed" });
+    return;
+  }
 
   const key = process.env.RESEND_API_KEY;
   if (!key) {
-    // Configuration fault, not the visitor's: say so plainly and log loudly.
     console.error("[contact] RESEND_API_KEY is not set");
-    return json({ error: "The contact form is not configured yet." }, 503);
+    res.status(503).json({ error: "The contact form is not configured yet." });
+    return;
   }
 
-  let payload: ContactPayload;
-  try {
-    payload = (await req.json()) as ContactPayload;
-  } catch {
-    return json({ error: "Could not read that request." }, 400);
+  const body = readBody(req);
+
+  // Honeypot filled means a bot. Answer 200 so it learns nothing.
+  if (str(body.website, 100)) {
+    res.status(200).json({ ok: true });
+    return;
   }
 
-  // Honeypot filled means a bot; answer 200 so it learns nothing.
-  if (str(payload.website, 100)) return json({ ok: true }, 200);
+  const name = str(body.name, MAX.name);
+  const email = str(body.email, MAX.email);
+  const message = str(body.message, MAX.message);
 
-  const name = str(payload.name, MAX.name);
-  const email = str(payload.email, MAX.email);
-  const message = str(payload.message, MAX.message);
-
-  if (!name) return json({ error: "Please include your name." }, 400);
-  if (!EMAIL_RE.test(email)) return json({ error: "That email doesn't look right." }, 400);
-  if (!message) return json({ error: "Please include a message." }, 400);
+  if (!name) {
+    res.status(400).json({ error: "Please include your name." });
+    return;
+  }
+  if (!EMAIL_RE.test(email)) {
+    res.status(400).json({ error: "That email doesn't look right." });
+    return;
+  }
+  if (!message) {
+    res.status(400).json({ error: "Please include a message." });
+    return;
+  }
 
   const safeName = headerSafe(name);
   const safeEmail = headerSafe(email);
 
   try {
-    const res = await fetch("https://api.resend.com/emails", {
+    const sent = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: {
-        authorization: `Bearer ${key}`,
-        "content-type": "application/json",
-      },
+      headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
       body: JSON.stringify({
         from: FROM,
         to: [TO],
-        // Replying in the inbox goes to the sender, not to Resend.
+        // So replying in the inbox goes to the visitor, not to Resend.
         reply_to: safeEmail,
         subject: `Portfolio contact — ${safeName}`,
         text: `${message}\n\n— ${safeName} (${safeEmail})`,
         html:
           `<p style="white-space:pre-wrap">${escapeHtml(message)}</p>` +
           `<hr /><p>From <strong>${escapeHtml(safeName)}</strong> ` +
-          `&lt;<a href="mailto:${encodeURIComponent(safeEmail)}">${escapeHtml(safeEmail)}</a>&gt;</p>`,
+          `&lt;${escapeHtml(safeEmail)}&gt;</p>`,
       }),
     });
 
-    if (!res.ok) {
-      // Resend's body can name the account; keep it in the log, not the reply.
-      console.error("[contact] Resend rejected the send:", res.status, await res.text());
-      return json({ error: "Couldn't send that — please email me directly." }, 502);
+    if (!sent.ok) {
+      // Resend's error body can name the account: log it, never echo it.
+      console.error("[contact] Resend rejected the send:", sent.status, await sent.text());
+      res.status(502).json({ error: "Couldn't send that — please email me directly." });
+      return;
     }
 
-    return json({ ok: true }, 200);
+    res.status(200).json({ ok: true });
   } catch (err) {
     console.error("[contact] Network failure calling Resend:", err);
-    return json({ error: "Couldn't send that — please email me directly." }, 502);
+    res.status(502).json({ error: "Couldn't send that — please email me directly." });
   }
 }
