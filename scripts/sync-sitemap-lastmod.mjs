@@ -24,11 +24,29 @@ const sitemapPath = resolve(root, "public/sitemap.xml");
 // Paths whose changes are visible on the rendered homepage.
 const CONTENT_PATHS = ["src", "index.html", "public/llms.txt"];
 
-function latestContentCommitDate() {
+/**
+ * Pages built outside the homepage, each with the sources that change it.
+ *
+ * These shipped without any <lastmod> at all, and they are exactly the URLs
+ * Search Console then reported as "Discovered - currently not indexed". A URL
+ * with no date gives Google nothing to prioritise against, so the newest pages
+ * on the site were the ones it had least reason to fetch.
+ */
+const DERIVED_PAGES = [
+  { loc: "https://www.zyadhusseini.com/desktop/", paths: ["desktop", "src/desktop"] },
+  {
+    loc: "https://www.zyadhusseini.com/who-is-zyad-husseini/",
+    paths: ["public/who-is-zyad-husseini"],
+  },
+  { loc: "https://www.zyadhusseini.com/fr/", paths: ["src/i18n/fr.ts", "scripts/build-locales.mjs", "src"] },
+  { loc: "https://www.zyadhusseini.com/ar/", paths: ["src/i18n/ar.ts", "scripts/build-locales.mjs", "src"] },
+];
+
+function latestCommitDate(paths) {
   try {
     const out = execFileSync(
       "git",
-      ["log", "-1", "--format=%ad", "--date=short", "--", ...CONTENT_PATHS],
+      ["log", "-1", "--format=%ad", "--date=short", "--", ...paths],
       { cwd: root, encoding: "utf8" }
     ).trim();
     return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
@@ -38,6 +56,8 @@ function latestContentCommitDate() {
     return null;
   }
 }
+
+const latestContentCommitDate = () => latestCommitDate(CONTENT_PATHS);
 
 const date = latestContentCommitDate();
 if (!date) {
@@ -54,10 +74,32 @@ if (!match) {
   throw new Error("[sitemap] homepage <loc>/<lastmod> pair not found — check sitemap.xml structure");
 }
 
+let out = xml;
 if (match[2] === date) {
   console.log(`[sitemap] homepage lastmod already ${date}`);
-  process.exit(0);
+} else {
+  out = out.replace(homepageBlock, `$1${date}$3`);
+  console.log(`[sitemap] homepage lastmod ${match[2]} -> ${date}`);
 }
 
-writeFileSync(sitemapPath, xml.replace(homepageBlock, `$1${date}$3`));
-console.log(`[sitemap] homepage lastmod ${match[2]} -> ${date}`);
+// Stamp the pages that ship without a date of their own.
+for (const page of DERIVED_PAGES) {
+  const pageDate = latestCommitDate(page.paths);
+  if (!pageDate) continue;
+  const esc = page.loc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const existing = new RegExp(`(<loc>${esc}</loc>\\s*<lastmod>)(\\d{4}-\\d{2}-\\d{2})(</lastmod>)`);
+  if (existing.test(out)) {
+    out = out.replace(existing, `$1${pageDate}$3`);
+    console.log(`[sitemap] ${page.loc} lastmod -> ${pageDate}`);
+    continue;
+  }
+  const bare = new RegExp(`(<loc>${esc}</loc>)`);
+  if (!bare.test(out)) {
+    console.warn(`[sitemap] ${page.loc} not present — skipped`);
+    continue;
+  }
+  out = out.replace(bare, `$1\n    <lastmod>${pageDate}</lastmod>`);
+  console.log(`[sitemap] ${page.loc} lastmod added ${pageDate}`);
+}
+
+writeFileSync(sitemapPath, out);
