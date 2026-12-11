@@ -82,7 +82,7 @@ export default function WorkspaceSection() {
   return (
     <section id="workspace" className="relative scroll-mt-20 overflow-hidden py-24 md:py-32">
       <div
-        className="ambient animate-drift-a absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-indigo-600/10 blur-3xl"
+        className="ambient animate-drift-a absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-brand-clay/10 blur-3xl"
         aria-hidden
       />
       <div className="relative mx-auto max-w-6xl px-6">
@@ -121,7 +121,7 @@ export default function WorkspaceSection() {
                   <button
                     type="button"
                     onClick={() => open(allApps[Math.floor(Math.random() * allApps.length)])}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-brand-ochre/40 hover:text-white"
                   >
                     <Shuffle className="h-3 w-3" aria-hidden />
                     <span className="hidden sm:inline">{t("surpriseMe")}</span>
@@ -132,7 +132,7 @@ export default function WorkspaceSection() {
                       setWorkspace(null);
                       setWindows([]);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-brand-ochre/40 hover:text-white"
                   >
                     <LayoutGrid className="h-3 w-3" aria-hidden />
                     <span className="hidden sm:inline">{t("switchWorkspace")}</span>
@@ -141,7 +141,7 @@ export default function WorkspaceSection() {
               )}
               <a
                 href="/desktop/"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-brand-ochre/40 hover:text-white"
               >
                 <Maximize2 className="h-3 w-3" aria-hidden />
                 <span className="hidden sm:inline">{t("fullPage")}</span>
@@ -170,10 +170,10 @@ export default function WorkspaceSection() {
                         key={w.id}
                         type="button"
                         onClick={() => setWorkspace(w.id)}
-                        className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/40 hover:bg-white/[0.06]"
+                        className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-ochre/40 hover:bg-white/[0.06]"
                       >
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
-                          <Icon className="h-4 w-4 text-cyan-300" aria-hidden />
+                          <Icon className="h-4 w-4 text-brand-ochre" aria-hidden />
                         </span>
                         <span className="min-w-0">
                           <span className="block text-sm font-semibold text-white">{w.label}</span>
@@ -198,7 +198,7 @@ export default function WorkspaceSection() {
                             type="button"
                             onClick={() => open(app)}
                             title={`Open ${app.name}`}
-                            className="group flex w-full flex-col items-center gap-1.5 rounded-lg p-2 text-center transition-colors hover:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50"
+                            className="group flex w-full flex-col items-center gap-1.5 rounded-lg p-2 text-center transition-colors hover:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ochre/50"
                           >
                             <span
                               className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${app.gradient} shadow-lg transition-transform duration-200 group-hover:scale-105`}
@@ -251,7 +251,7 @@ export default function WorkspaceSection() {
                           className={`flex shrink-0 items-center gap-1.5 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors ${
                             w.minimised
                               ? "border-white/10 text-slate-400 hover:text-white"
-                              : "border-cyan-400/40 bg-cyan-400/10 text-white"
+                              : "border-brand-ochre/40 bg-brand-ochre/10 text-white"
                           }`}
                         >
                           <Icon className="h-3 w-3" aria-hidden />
@@ -269,7 +269,7 @@ export default function WorkspaceSection() {
         <p className="mt-5 text-center text-sm text-slate-500">
           <a
             href="/desktop/"
-            className="inline-flex items-center gap-1.5 font-medium text-cyan-300 transition-colors hover:text-cyan-200"
+            className="inline-flex items-center gap-1.5 font-medium text-brand-ochre transition-colors hover:text-brand-ochre-soft"
           >
             {t("openFullWorkspace")}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />

@@ -79,7 +79,7 @@ export default function CompaniesSlideshow() {
           <div className="h-0.5 w-full bg-white/5" aria-hidden>
             <motion.div
               key={`${index}-${paused}-${hidden}-${String(reduced)}`}
-              className="h-full bg-indigo-400"
+              className="h-full bg-brand-ochre"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: paused || reduced || hidden ? 0 : 1 }}
               style={{ transformOrigin: "left" }}
@@ -102,7 +102,7 @@ export default function CompaniesSlideshow() {
                 aria-atomic="true"
               >
                 <div className="mb-5 flex flex-wrap items-center gap-3">
-                  <span className="rounded-full border border-indigo-400/40 px-3 py-0.5 text-xs font-medium text-indigo-300">
+                  <span className="rounded-full border border-brand-ochre/40 px-3 py-0.5 text-xs font-medium text-brand-ochre">
                     {company.relation}
                   </span>
                   <span className="font-mono text-xs text-slate-500">{company.period}</span>
@@ -114,11 +114,11 @@ export default function CompaniesSlideshow() {
                       href={company.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="group inline-flex items-baseline gap-3 transition-colors hover:text-indigo-300"
+                      className="group inline-flex items-baseline gap-3 transition-colors hover:text-brand-ochre"
                     >
                       {company.name}
                       <ArrowUpRight
-                        className="h-6 w-6 shrink-0 self-center text-slate-600 transition-colors group-hover:text-indigo-300"
+                        className="h-6 w-6 shrink-0 self-center text-slate-600 transition-colors group-hover:text-brand-ochre"
                         aria-hidden
                       />
                     </a>
@@ -145,7 +145,7 @@ export default function CompaniesSlideshow() {
 
             {/* counter */}
             <p className="pointer-events-none absolute right-8 top-8 font-mono text-xs text-slate-600 md:right-14 md:top-14">
-              <span className="text-indigo-300">{String(index + 1).padStart(2, "0")}</span>
+              <span className="text-brand-ochre">{String(index + 1).padStart(2, "0")}</span>
               {" / "}
               {String(total).padStart(2, "0")}
             </p>
@@ -158,7 +158,7 @@ export default function CompaniesSlideshow() {
                 type="button"
                 onClick={prev}
                 aria-label="Previous company"
-                className="rounded-full border border-white/10 p-2.5 text-slate-400 transition-colors hover:border-indigo-400/50 hover:text-white"
+                className="rounded-full border border-white/10 p-2.5 text-slate-400 transition-colors hover:border-brand-ochre/50 hover:text-white"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden />
               </button>
@@ -166,7 +166,7 @@ export default function CompaniesSlideshow() {
                 type="button"
                 onClick={next}
                 aria-label="Next company"
-                className="rounded-full border border-white/10 p-2.5 text-slate-400 transition-colors hover:border-indigo-400/50 hover:text-white"
+                className="rounded-full border border-white/10 p-2.5 text-slate-400 transition-colors hover:border-brand-ochre/50 hover:text-white"
               >
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </button>
@@ -175,7 +175,7 @@ export default function CompaniesSlideshow() {
                   type="button"
                   onClick={() => setPaused((p) => !p)}
                   aria-label={paused ? "Resume slideshow" : "Pause slideshow"}
-                  className="ml-1 rounded-full border border-white/10 p-2.5 text-slate-400 transition-colors hover:border-indigo-400/50 hover:text-white"
+                  className="ml-1 rounded-full border border-white/10 p-2.5 text-slate-400 transition-colors hover:border-brand-ochre/50 hover:text-white"
                 >
                   {paused ? (
                     <Play className="h-4 w-4" aria-hidden />
@@ -196,7 +196,7 @@ export default function CompaniesSlideshow() {
                   aria-label={`Show ${c.name}`}
                   aria-current={i === index ? "true" : undefined}
                   className={`h-1.5 rounded-full transition-all ${
-                    i === index ? "w-7 bg-indigo-400" : "w-1.5 bg-white/20 hover:bg-white/40"
+                    i === index ? "w-7 bg-brand-ochre" : "w-1.5 bg-white/20 hover:bg-white/40"
                   }`}
                 />
               ))}

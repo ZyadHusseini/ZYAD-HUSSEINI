@@ -14,7 +14,7 @@ function Letters({ word, delay }: { word: string; delay: number }) {
       {word.split("").map((ch, i) => (
         <motion.span
           key={i}
-          className="inline-block bg-gradient-to-br from-white via-indigo-400 to-cyan-400 bg-clip-text text-transparent"
+          className="inline-block bg-gradient-to-br from-white via-brand-ochre to-brand-garnet bg-clip-text text-transparent"
           initial={{ y: 120, rotateX: -90, opacity: 0 }}
           animate={{ y: 0, rotateX: 0, opacity: 1 }}
           transition={{ delay: delay + i * 0.08, duration: 0.6, ease: EASE }}
@@ -64,7 +64,7 @@ export default function IntroAnimation({ onComplete }: { onComplete: () => void 
     () =>
       Array.from({ length: 12 }, (_, i) => ({
         angle: (i / 12) * 360,
-        color: i % 3 === 0 ? "#06b6d4" : i % 3 === 1 ? "#6366f1" : "#8b5cf6",
+        color: i % 3 === 0 ? "#a8394f" : i % 3 === 1 ? "#d99a4e" : "#c4703e",
       })),
     []
   );
@@ -109,7 +109,7 @@ export default function IntroAnimation({ onComplete }: { onComplete: () => void 
             {particles.map((p, i) => (
               <motion.span
                 key={i}
-                className="absolute rounded-full bg-gradient-to-br from-indigo-400 to-cyan-400"
+                className="absolute rounded-full bg-gradient-to-br from-brand-ochre to-brand-garnet"
                 style={{ left: p.left, top: p.top, width: p.size, height: p.size }}
                 animate={{ y: [0, -24, 0], opacity: [0.15, 0.5, 0.15] }}
                 transition={{ duration: 4, repeat: Infinity, delay: p.delay, ease: "easeInOut" }}
@@ -120,14 +120,14 @@ export default function IntroAnimation({ onComplete }: { onComplete: () => void 
           {/* central orb + rings + orbiting dots */}
           <div className="absolute flex items-center justify-center" aria-hidden>
             <motion.div
-              className="absolute h-40 w-40 rounded-full bg-gradient-to-br from-indigo-500/40 to-cyan-500/40 blur-2xl"
+              className="absolute h-40 w-40 rounded-full bg-gradient-to-br from-brand-ochre/40 to-brand-ochre-soft/40 blur-2xl"
               animate={{ scale: [1, 1.25, 1], opacity: [0.5, 0.9, 0.5] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
             />
             {[220, 320, 420].map((size, i) => (
               <motion.div
                 key={size}
-                className="absolute rounded-full border border-indigo-500/20"
+                className="absolute rounded-full border border-brand-ochre/20"
                 style={{ width: size, height: size }}
                 animate={{ scale: [1, 1.06, 1], opacity: [0.4, 0.12, 0.4] }}
                 transition={{ duration: 2.2, repeat: Infinity, delay: i * 0.35, ease: "easeInOut" }}
@@ -196,7 +196,7 @@ export default function IntroAnimation({ onComplete }: { onComplete: () => void 
           {/* loading bar */}
           <div className="absolute bottom-0 left-0 h-0.5 w-full bg-white/5" aria-hidden>
             <motion.div
-              className="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400"
+              className="h-full bg-gradient-to-r from-brand-ochre via-brand-garnet to-brand-garnet"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               style={{ transformOrigin: "left" }}

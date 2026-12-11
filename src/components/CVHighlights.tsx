@@ -48,7 +48,7 @@ function DownloadCV() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex items-center gap-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-8 py-3.5 font-semibold text-white transition-shadow hover:shadow-[0_0_32px_rgba(99,102,241,0.5)]"
+        className="flex items-center gap-2.5 rounded-full bg-gradient-to-r from-brand-ochre to-brand-garnet px-8 py-3.5 font-semibold text-white transition-shadow hover:shadow-[0_0_32px_rgba(217,154,78,0.5)]"
       >
         <Download className="h-4 w-4" aria-hidden />
         Download Full CV
@@ -79,7 +79,7 @@ function DownloadCV() {
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
               >
-                <FileText className="h-4 w-4 text-cyan-400" aria-hidden />
+                <FileText className="h-4 w-4 text-brand-ochre" aria-hidden />
                 {item.label}
               </a>
             ))}
@@ -100,7 +100,7 @@ export default function CVHighlights() {
         {[18, 45, 72].map((top, i) => (
           <div
             key={top}
-            className="ambient animate-sweep absolute h-px w-1/2 bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent"
+            className="ambient animate-sweep absolute h-px w-1/2 bg-gradient-to-r from-transparent via-brand-ochre/40 to-transparent"
             style={{ top: `${top}%`, animationDelay: `${i * 2.6}s` }}
           />
         ))}
@@ -132,7 +132,7 @@ export default function CVHighlights() {
                 {selected && (
                   <motion.span
                     layoutId="cv-tab-pill"
-                    className="absolute inset-0 rounded-full border border-indigo-400/40 bg-gradient-to-r from-indigo-500/25 to-cyan-500/25"
+                    className="absolute inset-0 rounded-full border border-brand-ochre/40 bg-gradient-to-r from-brand-ochre/25 to-brand-ochre-soft/25"
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
                     aria-hidden
                   />
@@ -159,14 +159,14 @@ export default function CVHighlights() {
                   {education.map((item) => (
                     <div
                       key={item.degree}
-                      className="glass flex flex-col p-6 transition-all hover:-translate-y-1 hover:border-indigo-400/40"
+                      className="glass flex flex-col p-6 transition-all hover:-translate-y-1 hover:border-brand-ochre/40"
                     >
-                      <GraduationCap className="mb-4 h-7 w-7 text-indigo-400" aria-hidden />
+                      <GraduationCap className="mb-4 h-7 w-7 text-brand-clay" aria-hidden />
                       <h3 className="text-lg font-bold text-white">{item.degree}</h3>
                       <p className="text-sm text-slate-400">
                         {item.school} · {item.place}
                       </p>
-                      <p className="mb-4 mt-1.5 font-mono text-xs text-cyan-400">{item.year}</p>
+                      <p className="mb-4 mt-1.5 font-mono text-xs text-brand-ochre">{item.year}</p>
                       <div className="mt-auto flex flex-wrap gap-2">
                         {item.highlights.map((h) => (
                           <span
@@ -191,19 +191,19 @@ export default function CVHighlights() {
                       <div
                         key={item.title}
                         className={`glass p-6 transition-all hover:-translate-y-1 ${
-                          gold ? "hover:border-amber-400/40" : "hover:border-cyan-400/40"
+                          gold ? "hover:border-amber-400/40" : "hover:border-brand-ochre/40"
                         }`}
                       >
                         <div className="mb-4 flex items-center justify-between">
                           <Icon
-                            className={`h-6 w-6 ${gold ? "text-amber-400" : "text-cyan-400"}`}
+                            className={`h-6 w-6 ${gold ? "text-amber-400" : "text-brand-ochre"}`}
                             aria-hidden
                           />
                           <span
                             className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
                               gold
                                 ? "border-amber-400/30 bg-amber-400/10 text-amber-300"
-                                : "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
+                                : "border-brand-ochre-soft/30 bg-brand-ochre/10 text-brand-ochre"
                             }`}
                           >
                             {gold ? "Achievement" : "Certification"}
@@ -226,7 +226,7 @@ export default function CVHighlights() {
                       className="glass flex items-center justify-between p-6 transition-all hover:-translate-y-1 hover:border-emerald-400/40"
                     >
                       <div className="flex items-center gap-3">
-                        <Languages className="h-6 w-6 text-cyan-400" aria-hidden />
+                        <Languages className="h-6 w-6 text-brand-ochre" aria-hidden />
                         <div>
                           <h3 className="font-bold text-white">{lang.name}</h3>
                           <p className="text-sm text-slate-400">{lang.level}</p>
@@ -235,8 +235,8 @@ export default function CVHighlights() {
                       <span
                         className={`rounded-full border px-3 py-1 text-xs font-medium ${
                           lang.badge === "Native"
-                            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-                            : "border-blue-500/30 bg-blue-500/10 text-blue-400"
+                            ? "border-emerald-500/30 bg-brand-gold/10 text-emerald-400"
+                            : "border-brand-indigo/30 bg-brand-indigo/10 text-brand-indigo"
                         }`}
                       >
                         {lang.badge}

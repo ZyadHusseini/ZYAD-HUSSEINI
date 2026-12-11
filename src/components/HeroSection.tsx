@@ -22,16 +22,16 @@ function HeroChart() {
     >
       <defs>
         <linearGradient id="hero-line" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#6366f1" />
-          <stop offset="1" stopColor="#06b6d4" />
+          <stop offset="0" stopColor="#d99a4e" />
+          <stop offset="1" stopColor="#a8394f" />
         </linearGradient>
         <linearGradient id="hero-area" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#6366f1" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#6366f1" stopOpacity="0" />
+          <stop offset="0" stopColor="#d99a4e" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#d99a4e" stopOpacity="0" />
         </linearGradient>
       </defs>
       {[60, 120, 180, 240].map((yLine) => (
-        <line key={yLine} x1="0" y1={yLine} x2="600" y2={yLine} stroke="#6366f1" strokeOpacity="0.12" strokeDasharray="4 8" />
+        <line key={yLine} x1="0" y1={yLine} x2="600" y2={yLine} stroke="#d99a4e" strokeOpacity="0.12" strokeDasharray="4 8" />
       ))}
       <motion.path
         d={area}
@@ -56,7 +56,7 @@ function HeroChart() {
           cx={px}
           cy={py}
           r="4"
-          fill="#06b6d4"
+          fill="#a8394f"
           initial={{ opacity: reduced ? 1 : 0 }}
           animate={reduced ? { opacity: 1 } : { opacity: [0, 1, 1, 0], scale: [0.5, 1, 1, 0.5] }}
           transition={
@@ -95,9 +95,9 @@ export default function HeroSection({ started }: { started: boolean }) {
       {/* parallax background */}
       <motion.div className="absolute inset-0" style={reduced ? undefined : { y: bgY }} aria-hidden>
         <div className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]" />
-        <div className="ambient animate-drift-a absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-indigo-600/20 blur-3xl" />
-        <div className="ambient animate-drift-b absolute right-0 top-1/3 h-[28rem] w-[28rem] rounded-full bg-cyan-500/10 blur-3xl" />
-        <div className="ambient animate-drift-c absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-purple-600/15 blur-3xl" />
+        <div className="ambient animate-drift-a absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-brand-ochre/20 blur-3xl" />
+        <div className="ambient animate-drift-b absolute right-0 top-1/3 h-[28rem] w-[28rem] rounded-full bg-brand-ochre/10 blur-3xl" />
+        <div className="ambient animate-drift-c absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-brand-garnet/15 blur-3xl" />
       </motion.div>
 
       <HeroChart />
@@ -115,7 +115,7 @@ export default function HeroSection({ started }: { started: boolean }) {
           className="text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl"
         >
           {identity.firstName}{" "}
-          <span className="bg-gradient-to-r from-indigo-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-brand-ochre via-brand-ochre-soft to-brand-garnet bg-clip-text text-transparent">
             {identity.lastName}
           </span>
         </motion.h1>
@@ -127,13 +127,13 @@ export default function HeroSection({ started }: { started: boolean }) {
         <motion.div {...reveal(0.55)} className="mt-10 flex flex-wrap items-center gap-4">
           <a
             href="#projects"
-            className="rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-8 py-3.5 font-semibold text-white transition-shadow hover:shadow-[0_0_32px_rgba(99,102,241,0.5)]"
+            className="rounded-full bg-gradient-to-r from-brand-ochre to-brand-garnet px-8 py-3.5 font-semibold text-white transition-shadow hover:shadow-[0_0_32px_rgba(217,154,78,0.5)]"
           >
             View My Work
           </a>
           <a
             href="#contact"
-            className="glass px-8 py-3.5 font-semibold text-white transition-colors hover:border-indigo-400/50"
+            className="glass px-8 py-3.5 font-semibold text-white transition-colors hover:border-brand-ochre/50"
           >
             Get In Touch
           </a>
@@ -152,7 +152,7 @@ export default function HeroSection({ started }: { started: boolean }) {
               target={href.startsWith("http") ? "_blank" : undefined}
               rel="noreferrer"
               aria-label={label}
-              className="glass p-3 text-slate-400 transition-all hover:-translate-y-1 hover:border-cyan-400/50 hover:text-white"
+              className="glass p-3 text-slate-400 transition-all hover:-translate-y-1 hover:border-brand-ochre/50 hover:text-white"
             >
               <Icon className="h-5 w-5" aria-hidden />
             </a>
@@ -171,7 +171,7 @@ export default function HeroSection({ started }: { started: boolean }) {
       >
         <span className="flex h-10 w-6 items-start justify-center rounded-full border-2 border-slate-500 p-1.5">
           <motion.span
-            className="h-2 w-1 rounded-full bg-cyan-400"
+            className="h-2 w-1 rounded-full bg-brand-ochre"
             animate={reduced ? undefined : { y: [0, 12, 0], opacity: [1, 0.2, 1] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           />

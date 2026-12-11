@@ -98,7 +98,7 @@ const researchApps: DesktopApp[] = researchPapers.map((r) => ({
   name: r.title,
   kind: "research",
   icon: Database,
-  gradient: "from-indigo-400 to-cyan-400",
+  gradient: "from-brand-ochre to-brand-garnet",
   tags: ["data"],
   meta: `${r.institution} · ${r.year}`,
   sections: [
@@ -120,7 +120,7 @@ const profileApp: DesktopApp = {
   name: "About Zyad",
   kind: "profile",
   icon: User,
-  gradient: "from-violet-400 to-indigo-500",
+  gradient: "from-brand-garnet to-brand-ochre",
   tags: ["business", "data", "development", "marketing"],
   meta: identity.title,
   // aboutParagraphs are segment arrays so the main page can accent phrases;
@@ -140,7 +140,7 @@ const contactApp: DesktopApp = {
   name: "Contact",
   kind: "profile",
   icon: Mail,
-  gradient: "from-emerald-400 to-teal-500",
+  gradient: "from-brand-gold to-brand-ochre",
   tags: ["business", "data", "development", "marketing"],
   meta: "Open to roles, projects and collaboration",
   sections: [

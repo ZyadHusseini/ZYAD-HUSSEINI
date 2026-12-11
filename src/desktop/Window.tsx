@@ -165,7 +165,7 @@ export default function AppWindow({
         {app.sections.map((s, i) => (
           <section key={s.heading ?? i} className="mb-5 last:mb-0">
             {s.heading && (
-              <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-cyan-300">
+              <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-brand-ochre">
                 {s.heading}
               </h3>
             )}
@@ -178,7 +178,7 @@ export default function AppWindow({
             href={app.link.href}
             target={app.link.href.startsWith("http") ? "_blank" : undefined}
             rel="noreferrer"
-            className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-cyan-300 transition-colors hover:text-cyan-200"
+            className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-brand-ochre transition-colors hover:text-brand-ochre-soft"
           >
             {app.link.label}
             <ExternalLink className="h-3.5 w-3.5" aria-hidden />

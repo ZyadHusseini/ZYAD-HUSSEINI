@@ -5,15 +5,45 @@ export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      /*
+       * Palette: Bordeaux x Cairo.
+       *
+       * Named for the two cities the work actually happens in. Ochre and
+       * limestone for Cairo, garnet for Bordeaux, on a warm near-black rather
+       * than the blue-slate everything defaults to.
+       *
+       * It replaces an indigo-to-cyan scheme on near-black, which is the single
+       * most recognisable signature of a generated interface — and alongside it
+       * a fifteen-hue rainbow across the project cards, where every card picked
+       * a different part of the spectrum. Both are gone: two accents, one cool
+       * counterpoint used only for research, and warm neutrals.
+       *
+       * Warmth is carried in the greys too. A warm accent on a cold grey reads
+       * muddy, so the surfaces and text run slightly warm as well.
+       */
       colors: {
-        "bg-primary": "#0a0a0f",
-        "bg-secondary": "#12121a",
-        "accent-indigo": "#6366f1",
-        "accent-purple": "#8b5cf6",
-        "accent-cyan": "#06b6d4",
-        "accent-emerald": "#10b981",
-        "text-primary": "#ffffff",
-        "text-secondary": "#94a3b8",
+        "bg-primary": "#0b0a09",
+        "bg-secondary": "#15120f",
+
+        // Accents. brand-ochre leads; brand-garnet is the counterweight.
+        "brand-ochre": "#d99a4e",
+        "brand-ochre-soft": "#e8b776",
+        "brand-garnet": "#a8394f",
+        "brand-garnet-soft": "#d4707f",
+        "brand-clay": "#c4703e",
+        "brand-gold": "#bb8b3c",
+        // The one cool note, reserved for research and data so it means
+        // something when it appears.
+        "brand-indigo": "#7b9bc0",
+
+        // Kept as aliases so nothing referencing the old names breaks.
+        "accent-indigo": "#d99a4e",
+        "accent-purple": "#d4707f",
+        "accent-cyan": "#e8b776",
+        "accent-emerald": "#bb8b3c",
+
+        "text-primary": "#f7f2ec",
+        "text-secondary": "#a79d92",
       },
       fontFamily: {
         // "… Variable" families come from the self-hosted @fontsource-variable

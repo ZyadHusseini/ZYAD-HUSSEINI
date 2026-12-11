@@ -52,7 +52,7 @@ function FloatingField({
   const shared =
     // text-base on phones rather than text-sm: iOS Safari zooms into any
     // focused field with a font-size under 16px, and never zooms back out.
-    "peer w-full rounded-xl border border-white/10 bg-white/5 px-4 pb-3 pt-6 text-base text-white outline-none transition-colors focus:border-indigo-400/60 sm:text-sm";
+    "peer w-full rounded-xl border border-white/10 bg-white/5 px-4 pb-3 pt-6 text-base text-white outline-none transition-colors focus:border-brand-ochre/60 sm:text-sm";
 
   return (
     <div>
@@ -85,7 +85,7 @@ function FloatingField({
         <label
           htmlFor={field.id}
           className={`pointer-events-none absolute left-4 transition-all duration-200 ${
-            raised ? "top-1.5 text-[11px] text-cyan-400" : "top-4 text-sm text-slate-500"
+            raised ? "top-1.5 text-[11px] text-brand-ochre" : "top-4 text-sm text-slate-500"
           }`}
         >
           {field.label}
@@ -93,7 +93,7 @@ function FloatingField({
         {/* gradient underline sweep on focus */}
         <span
           aria-hidden
-          className={`absolute bottom-0 left-3 right-3 h-0.5 origin-left rounded-full bg-gradient-to-r from-indigo-400 to-cyan-400 transition-transform duration-300 ${
+          className={`absolute bottom-0 left-3 right-3 h-0.5 origin-left rounded-full bg-gradient-to-r from-brand-ochre to-brand-garnet transition-transform duration-300 ${
             focused ? "scale-x-100" : "scale-x-0"
           }`}
         />
@@ -184,14 +184,14 @@ export default function ContactSection() {
       icon: Mail,
       label: "Email",
       value: identity.email,
-      accent: "text-indigo-400",
+      accent: "text-brand-clay",
       copy: true,
     },
     {
       icon: Building2,
       label: "Business email",
       value: identity.businessEmail,
-      accent: "text-cyan-400",
+      accent: "text-brand-ochre",
       copyValue: identity.businessEmail,
       copy: true,
     },
@@ -199,15 +199,15 @@ export default function ContactSection() {
       icon: Phone,
       label: "Phone",
       value: identity.phones.join("  ·  "),
-      accent: "text-cyan-400",
+      accent: "text-brand-ochre",
     },
-    { icon: MapPin, label: "Location", value: identity.location, accent: "text-purple-400" },
+    { icon: MapPin, label: "Location", value: identity.location, accent: "text-brand-garnet-soft" },
     { icon: Briefcase, label: "Open to", value: identity.openTo, accent: "text-emerald-400" },
   ];
 
   return (
     <section id="contact" className="relative scroll-mt-20 overflow-hidden bg-bg-secondary py-24 md:py-32">
-      <div className="ambient animate-drift-a absolute left-0 top-0 h-96 w-96 rounded-full bg-indigo-600/10 blur-3xl" aria-hidden />
+      <div className="ambient animate-drift-a absolute left-0 top-0 h-96 w-96 rounded-full bg-brand-clay/10 blur-3xl" aria-hidden />
       <div className="relative mx-auto max-w-6xl px-6">
         <SectionHeading eyebrow={t("ContactSectionEyebrow")} title={t("ContactSectionTitle")} />
 
@@ -236,7 +236,7 @@ export default function ContactSection() {
                     <button
                       type="button"
                       onClick={() => copyEmail(card.value)}
-                      className="glass shrink-0 p-2.5 text-slate-400 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
+                      className="glass shrink-0 p-2.5 text-slate-400 transition-colors hover:border-brand-ochre/50 hover:text-brand-ochre"
                       aria-label="Copy email address"
                     >
                       <Copy className="h-4 w-4" aria-hidden />
@@ -251,18 +251,18 @@ export default function ContactSection() {
                 href={identity.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="glass flex items-center gap-2.5 px-5 py-3 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:border-cyan-400/50"
+                className="glass flex items-center gap-2.5 px-5 py-3 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:border-brand-ochre/50"
               >
-                <Linkedin className="h-4 w-4 text-cyan-400" aria-hidden />
+                <Linkedin className="h-4 w-4 text-brand-ochre" aria-hidden />
                 LinkedIn
               </a>
               <a
                 href={identity.github}
                 target="_blank"
                 rel="noreferrer"
-                className="glass flex items-center gap-2.5 px-5 py-3 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:border-indigo-400/50"
+                className="glass flex items-center gap-2.5 px-5 py-3 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:border-brand-ochre/50"
               >
-                <Github className="h-4 w-4 text-indigo-400" aria-hidden />
+                <Github className="h-4 w-4 text-brand-clay" aria-hidden />
                 GitHub
               </a>
               <a
@@ -332,7 +332,7 @@ export default function ContactSection() {
             <button
               type="submit"
               disabled={sending}
-              className="flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-8 py-3.5 font-semibold text-white transition-shadow hover:shadow-[0_0_32px_rgba(99,102,241,0.5)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-brand-ochre to-brand-garnet px-8 py-3.5 font-semibold text-white transition-shadow hover:shadow-[0_0_32px_rgba(217,154,78,0.5)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Send className="h-4 w-4" aria-hidden />
               {sending ? "Sending…" : "Send Message"}

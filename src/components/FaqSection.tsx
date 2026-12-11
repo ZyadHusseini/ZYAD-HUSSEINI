@@ -18,7 +18,7 @@ export default function FaqSection() {
   return (
     <section id="faq" className="relative scroll-mt-20 overflow-hidden py-24 md:py-32">
       <div
-        className="ambient animate-drift-c absolute -right-32 top-1/3 h-80 w-80 rounded-full bg-indigo-600/10 blur-3xl"
+        className="ambient animate-drift-c absolute -right-32 top-1/3 h-80 w-80 rounded-full bg-brand-clay/10 blur-3xl"
         aria-hidden
       />
       <div className="relative mx-auto max-w-3xl px-6">
@@ -42,7 +42,7 @@ export default function FaqSection() {
                     </span>
                     <ChevronDown
                       className={`h-5 w-5 shrink-0 text-slate-500 transition-transform duration-300 ${
-                        isOpen ? "rotate-180 text-indigo-400" : ""
+                        isOpen ? "rotate-180 text-brand-clay" : ""
                       }`}
                       aria-hidden
                     />

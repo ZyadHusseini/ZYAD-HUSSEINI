@@ -49,7 +49,7 @@ export default function Footer() {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Back to top"
-            className="glass p-2.5 text-slate-400 transition-all hover:-translate-y-0.5 hover:border-cyan-400/50 hover:text-cyan-300"
+            className="glass p-2.5 text-slate-400 transition-all hover:-translate-y-0.5 hover:border-brand-ochre/50 hover:text-brand-ochre"
           >
             <ArrowUp className="h-4 w-4" aria-hidden />
           </button>

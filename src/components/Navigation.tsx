@@ -74,7 +74,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
       {/* scroll progress bar */}
       <motion.div
         aria-hidden
-        className="fixed left-0 right-0 top-0 z-[70] h-[3px] origin-left bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400"
+        className="fixed left-0 right-0 top-0 z-[70] h-[3px] origin-left bg-gradient-to-r from-brand-ochre via-brand-garnet to-brand-garnet"
         style={{ scaleX: progress }}
       />
 
@@ -124,7 +124,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
                   {link.label}
                   <span
                     aria-hidden
-                    className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-gradient-to-r from-indigo-400 to-cyan-400 transition-transform duration-300 ${
+                    className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-gradient-to-r from-brand-ochre to-brand-garnet transition-transform duration-300 ${
                       active === link.id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                     }`}
                   />
@@ -153,7 +153,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
                 />
                 <span
                   aria-hidden
-                  className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-gradient-to-r from-indigo-400 to-cyan-400 transition-transform duration-300 ${
+                  className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-gradient-to-r from-brand-ochre to-brand-garnet transition-transform duration-300 ${
                     moreActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
@@ -199,7 +199,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
             </button>
             <a
               href="#contact"
-              className="hidden rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-2 text-sm font-semibold text-white transition-shadow hover:shadow-[0_0_24px_rgba(99,102,241,0.45)] lg:inline-block"
+              className="hidden rounded-full bg-gradient-to-r from-brand-ochre to-brand-garnet px-5 py-2 text-sm font-semibold text-white transition-shadow hover:shadow-[0_0_24px_rgba(217,154,78,0.45)] lg:inline-block"
             >
               {t("hireMe")}
             </a>
@@ -264,7 +264,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
                   initial={{ opacity: 0, x: -32 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.08 + i * 0.07, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="py-1.5 text-2xl font-bold text-white/90 transition-colors hover:gradient-text"
+                  className="py-1.5 text-2xl font-bold text-white/90 transition-colors hover:text-brand-ochre"
                 >
                   {link.label}
                 </motion.a>
@@ -275,7 +275,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
                 initial={{ opacity: 0, x: -32 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.08 + navLinks.length * 0.07, duration: 0.4 }}
-                className="mt-4 w-fit rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-6 py-2.5 text-base font-semibold text-white"
+                className="mt-4 w-fit rounded-full bg-gradient-to-r from-brand-ochre to-brand-garnet px-6 py-2.5 text-base font-semibold text-white"
               >
                 {t("hireMe")}
               </motion.a>

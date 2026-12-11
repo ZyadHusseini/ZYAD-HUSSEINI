@@ -13,10 +13,10 @@ import {
 } from "../data/localized";
 
 const ACCENT_CLASS: Record<Accent, string> = {
-  indigo: "text-indigo-400",
-  cyan: "text-cyan-400",
-  purple: "text-purple-400",
-  emerald: "text-emerald-400",
+  indigo: "text-brand-clay",
+  cyan: "text-brand-ochre",
+  purple: "text-brand-garnet-soft",
+  emerald: "text-brand-gold",
 };
 
 function Paragraph({ segments }: { segments: TextSegment[] }) {
@@ -57,7 +57,7 @@ function CountUp({ value, suffix }: { value: number; suffix: string }) {
   }, [inView, value, reduced]);
 
   return (
-    <span ref={ref} className="gradient-text text-4xl font-extrabold">
+    <span ref={ref} className="text-4xl font-extrabold text-brand-ochre">
       {display}
       {suffix}
     </span>
@@ -88,19 +88,19 @@ function SkillConstellation() {
           key={f}
           points={skills.map((_, i) => pointFor(i, maxR * f).join(",")).join(" ")}
           fill="none"
-          stroke="#6366f1"
+          stroke="#d99a4e"
           strokeOpacity="0.15"
         />
       ))}
       {skills.map((_, i) => {
         const [x, y] = pointFor(i, maxR);
-        return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="#6366f1" strokeOpacity="0.12" />;
+        return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="#d99a4e" strokeOpacity="0.12" />;
       })}
 
       {/* data polygon */}
       <motion.polygon
         points={polygon}
-        fill="rgba(6,182,212,0.12)"
+        fill="rgba(168,57,79,0.12)"
         stroke="url(#constellation-stroke)"
         strokeWidth="2"
         initial={reduced ? undefined : { scale: 0, opacity: 0 }}
@@ -110,8 +110,8 @@ function SkillConstellation() {
       />
       <defs>
         <linearGradient id="constellation-stroke" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#6366f1" />
-          <stop offset="1" stopColor="#06b6d4" />
+          <stop offset="0" stopColor="#d99a4e" />
+          <stop offset="1" stopColor="#a8394f" />
         </linearGradient>
       </defs>
 
@@ -125,7 +125,7 @@ function SkillConstellation() {
               cx={dx}
               cy={dy}
               r="3.5"
-              fill="#06b6d4"
+              fill="#a8394f"
               initial={reduced ? undefined : { opacity: 0, scale: 0 }}
               animate={inView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: 0.5 + i * 0.07, duration: 0.35 }}
@@ -151,7 +151,7 @@ function SkillConstellation() {
 export default function AboutSection() {
   return (
     <section id="about" className="relative scroll-mt-20 overflow-hidden bg-bg-secondary py-24 md:py-32">
-      <div className="ambient animate-drift-b absolute right-0 top-0 h-96 w-96 rounded-full bg-indigo-600/10 blur-3xl" aria-hidden />
+      <div className="ambient animate-drift-b absolute right-0 top-0 h-96 w-96 rounded-full bg-brand-clay/10 blur-3xl" aria-hidden />
       <div className="relative mx-auto max-w-6xl px-6">
         <SectionHeading eyebrow={t("AboutSectionEyebrow")} title={t("AboutSectionTitle")} />
 
@@ -172,12 +172,12 @@ export default function AboutSection() {
                 height={112}
                 loading="lazy"
                 decoding="async"
-                className="h-28 w-28 shrink-0 rounded-2xl object-cover ring-2 ring-indigo-400/40"
+                className="h-28 w-28 shrink-0 rounded-2xl object-cover ring-2 ring-brand-ochre/40"
               />
               <div>
                 <p className="text-lg font-bold text-white">{identity.name}</p>
                 <p className="text-sm text-slate-400">{identity.title}</p>
-                <p className="mt-1 font-mono text-xs text-cyan-400">{identity.location}</p>
+                <p className="mt-1 font-mono text-xs text-brand-ochre">{identity.location}</p>
               </div>
             </div>
 
@@ -189,7 +189,7 @@ export default function AboutSection() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="glass p-5 text-center transition-colors hover:border-indigo-400/40"
+                  className="glass p-5 text-center transition-colors hover:border-brand-ochre/40"
                 >
                   <CountUp value={stat.value} suffix={stat.suffix} />
                   <p className="mt-1.5 text-sm text-slate-400">{stat.label}</p>
@@ -206,7 +206,7 @@ export default function AboutSection() {
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
             <h3 className="mb-6 text-xl font-bold text-white">
-              Technical <span className="gradient-text">Skills</span>
+              Technical <span className="text-brand-ochre">Skills</span>
             </h3>
 
             <div className="grid grid-cols-2 gap-3">
@@ -243,15 +243,15 @@ export default function AboutSection() {
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="glass flex items-center gap-3 p-4 transition-colors hover:border-cyan-400/40">
-                <MapPin className="h-5 w-5 shrink-0 text-cyan-400" aria-hidden />
+              <div className="glass flex items-center gap-3 p-4 transition-colors hover:border-brand-ochre/40">
+                <MapPin className="h-5 w-5 shrink-0 text-brand-ochre" aria-hidden />
                 <span className="text-sm">
                   <span className="block font-semibold text-white">Based in</span>
                   <span className="text-slate-400">France / Egypt</span>
                 </span>
               </div>
-              <div className="glass flex items-center gap-3 p-4 transition-colors hover:border-indigo-400/40">
-                <Target className="h-5 w-5 shrink-0 text-indigo-400" aria-hidden />
+              <div className="glass flex items-center gap-3 p-4 transition-colors hover:border-brand-ochre/40">
+                <Target className="h-5 w-5 shrink-0 text-brand-clay" aria-hidden />
                 <span className="text-sm">
                   <span className="block font-semibold text-white">Focus</span>
                   <span className="text-slate-400">Data & Economics</span>

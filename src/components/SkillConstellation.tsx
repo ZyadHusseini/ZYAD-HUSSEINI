@@ -85,7 +85,7 @@ export default function SkillConstellation() {
   return (
     <section id="constellation" className="relative scroll-mt-20 overflow-hidden py-24 md:py-32">
       <div
-        className="ambient animate-drift-b absolute -right-40 top-1/4 h-96 w-96 rounded-full bg-violet-600/10 blur-3xl"
+        className="ambient animate-drift-b absolute -right-40 top-1/4 h-96 w-96 rounded-full bg-brand-garnet/10 blur-3xl"
         aria-hidden
       />
       <div className="relative mx-auto max-w-5xl px-6">
@@ -120,7 +120,7 @@ export default function SkillConstellation() {
                 aria-pressed={on}
                 className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ${
                   on
-                    ? "border-cyan-400/60 bg-cyan-400/15 text-white"
+                    ? "border-brand-ochre/60 bg-brand-ochre/15 text-white"
                     : "border-white/10 text-slate-400 hover:border-white/25 hover:text-white"
                 }`}
               >
@@ -158,7 +158,7 @@ export default function SkillConstellation() {
                   key={i}
                   x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2}
                   className={
-                    isEdgeLive(e) ? "text-cyan-300/45" : "text-white/[0.045]"
+                    isEdgeLive(e) ? "text-brand-ochre/45" : "text-white/[0.045]"
                   }
                   strokeWidth={isEdgeLive(e) && selected ? 1.4 : 0.8}
                 />

@@ -49,7 +49,7 @@ export default function DecisionGame() {
   return (
     <section id="decisions" className="relative scroll-mt-20 overflow-hidden py-24 md:py-32">
       <div
-        className="ambient animate-drift-b absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl"
+        className="ambient animate-drift-b absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-brand-ochre/10 blur-3xl"
         aria-hidden
       />
       <div className="relative mx-auto max-w-3xl px-6">
@@ -75,7 +75,7 @@ export default function DecisionGame() {
               aria-label={`Scenario ${i + 1}`}
               className={`h-1.5 rounded-full transition-all duration-300 ${
                 i === step
-                  ? "w-10 bg-cyan-400"
+                  ? "w-10 bg-brand-ochre"
                   : picks[i] !== null
                     ? "w-6 bg-slate-500 hover:bg-slate-400"
                     : "w-6 bg-white/15 hover:bg-white/30"
@@ -96,7 +96,7 @@ export default function DecisionGame() {
             transition={{ duration: 0.35, ease: EASE }}
             className="glass mt-6 p-6 md:p-8"
           >
-            <p className="text-sm font-medium text-cyan-300">{scenario.context}</p>
+            <p className="text-sm font-medium text-brand-ochre">{scenario.context}</p>
             <p className="mt-4 leading-relaxed text-slate-300">{scenario.situation}</p>
             <p className="mt-5 text-lg font-semibold text-white">{scenario.question}</p>
 
@@ -115,7 +115,7 @@ export default function DecisionGame() {
                     aria-pressed={picked}
                     className={`rounded-xl border p-4 text-left transition-all duration-300 ${
                       !reveal
-                        ? "border-white/10 bg-white/[0.03] hover:-translate-y-0.5 hover:border-cyan-400/40 hover:bg-white/[0.06]"
+                        ? "border-white/10 bg-white/[0.03] hover:-translate-y-0.5 hover:border-brand-ochre/40 hover:bg-white/[0.06]"
                         : right
                           ? "border-emerald-400/40 bg-emerald-400/[0.07]"
                           : picked
@@ -172,7 +172,7 @@ export default function DecisionGame() {
                 <p className="mt-3 text-sm leading-relaxed text-slate-400">{scenario.lesson}</p>
                 <a
                   href={scenario.source.href}
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-cyan-300 transition-colors hover:text-cyan-200"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-ochre transition-colors hover:text-brand-ochre-soft"
                 >
                   {scenario.source.label}
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -188,7 +188,7 @@ export default function DecisionGame() {
                 <button
                   type="button"
                   onClick={() => setStep(step + 1)}
-                  className="glass inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:border-cyan-400/50"
+                  className="glass inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:border-brand-ochre/50"
                 >
                   {t("nextDecision")}
                   <ArrowRight className="h-4 w-4" aria-hidden />
@@ -225,7 +225,7 @@ export default function DecisionGame() {
               </button>
               <a
                 href="#contact"
-                className="glass inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:border-cyan-400/50"
+                className="glass inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:border-brand-ochre/50"
               >
                 {t("getInTouch")}
                 <ArrowRight className="h-4 w-4" aria-hidden />

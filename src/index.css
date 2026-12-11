@@ -5,7 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #0a0a0f;
+    background-color: #0b0a09;
   }
 
   body {
@@ -14,24 +14,24 @@
   }
 
   ::selection {
-    background-color: rgba(99, 102, 241, 0.4);
-    color: #ffffff;
+    background-color: rgba(217, 154, 78, 0.35);
+    color: #15120f;
   }
 
   ::-webkit-scrollbar {
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #0a0a0f;
+    background: #0b0a09;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #6366f1, #06b6d4);
+    background: linear-gradient(180deg, #d99a4e, #a8394f);
     border-radius: 5px;
-    border: 2px solid #0a0a0f;
+    border: 2px solid #0b0a09;
   }
 
   :focus-visible {
-    outline: 2px solid #06b6d4;
+    outline: 2px solid #d99a4e;
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -51,18 +51,24 @@
     @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md;
   }
 
+  /*
+   * Reserved for the ZH monogram. Headings and metrics were switched to solid
+   * ochre: a gradient across digits trades legibility for decoration, and when
+   * every heading carries one the gradient stops signifying anything. Keeping
+   * it to the logotype makes it mean "this is the mark".
+   */
   .gradient-text {
-    @apply bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-brand-ochre via-brand-clay to-brand-garnet bg-clip-text text-transparent;
   }
 
   .eyebrow {
-    @apply font-mono text-sm uppercase tracking-[0.3em] text-accent-cyan;
+    @apply font-mono text-sm uppercase tracking-[0.28em] text-brand-ochre;
   }
 
   .grid-bg {
     background-image:
-      linear-gradient(rgba(99, 102, 241, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(99, 102, 241, 0.07) 1px, transparent 1px);
+      linear-gradient(rgba(217, 154, 78, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(217, 154, 78, 0.05) 1px, transparent 1px);
     background-size: 50px 50px;
   }
 }

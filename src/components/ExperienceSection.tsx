@@ -5,9 +5,9 @@ import { t } from "../i18n/ui";
 import { mainExperience, previousExperience, type JobType } from "../data/localized";
 
 const TYPE_BADGE: Record<JobType, string> = {
-  "Full-time": "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
-  "Part-time": "border-blue-500/30 bg-blue-500/10 text-blue-400",
-  Internship: "border-purple-500/30 bg-purple-500/10 text-purple-400",
+  "Full-time": "border-emerald-500/30 bg-brand-gold/10 text-emerald-400",
+  "Part-time": "border-brand-indigo/30 bg-brand-indigo/10 text-brand-indigo",
+  Internship: "border-brand-garnet/30 bg-brand-garnet/10 text-brand-garnet-soft",
 };
 
 export default function ExperienceSection() {
@@ -20,7 +20,7 @@ export default function ExperienceSection() {
 
   return (
     <section id="experience" className="relative scroll-mt-20 overflow-hidden py-24 md:py-32">
-      <div className="ambient animate-drift-a absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-purple-600/10 blur-3xl" aria-hidden />
+      <div className="ambient animate-drift-a absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-brand-garnet/10 blur-3xl" aria-hidden />
       <div className="relative mx-auto max-w-6xl px-6">
         <SectionHeading eyebrow={t("ExperienceSectionEyebrow")} title={t("ExperienceSectionTitle")} />
 
@@ -29,7 +29,7 @@ export default function ExperienceSection() {
           {/* track + self-drawing gradient line */}
           <div className="absolute bottom-0 left-4 top-0 w-px bg-white/5 md:left-1/2 md:-translate-x-1/2" aria-hidden />
           <motion.div
-            className="absolute bottom-0 left-4 top-0 w-px origin-top bg-gradient-to-b from-indigo-500 via-cyan-400 to-purple-500 md:left-1/2 md:-translate-x-1/2"
+            className="absolute bottom-0 left-4 top-0 w-px origin-top bg-gradient-to-b from-brand-ochre via-brand-ochre-soft to-brand-garnet md:left-1/2 md:-translate-x-1/2"
             style={{ scaleY: lineScale }}
             aria-hidden
           />
@@ -41,7 +41,7 @@ export default function ExperienceSection() {
                 <li key={`${job.role}-${job.company}`} className="group relative">
                   {/* timeline dot */}
                   <span
-                    className="absolute left-4 top-7 z-10 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-bg-primary bg-gradient-to-br from-indigo-400 to-cyan-400 transition-transform group-hover:scale-150 group-hover:animate-pulse-dot md:left-1/2"
+                    className="absolute left-4 top-7 z-10 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-bg-primary bg-gradient-to-br from-brand-ochre to-brand-garnet transition-transform group-hover:scale-150 group-hover:animate-pulse-dot md:left-1/2"
                     aria-hidden
                   />
                   <motion.div
@@ -49,7 +49,7 @@ export default function ExperienceSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-80px" }}
                     transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className={`glass ml-12 p-6 transition-all hover:border-indigo-400/40 hover:shadow-[0_0_28px_rgba(99,102,241,0.15)] md:ml-0 md:w-[calc(50%-2.5rem)] ${
+                    className={`glass ml-12 p-6 transition-all hover:border-brand-ochre/40 hover:shadow-[0_0_28px_rgba(217,154,78,0.15)] md:ml-0 md:w-[calc(50%-2.5rem)] ${
                       left ? "" : "md:ml-auto"
                     }`}
                   >
@@ -60,7 +60,7 @@ export default function ExperienceSection() {
                       <span className="font-mono text-xs text-slate-500">{job.period}</span>
                     </div>
                     <h3 className="text-lg font-bold text-white">{job.role}</h3>
-                    <p className="mb-2 font-medium text-indigo-400">{job.company}</p>
+                    <p className="mb-2 font-medium text-brand-clay">{job.company}</p>
                     <p className="mb-4 text-sm leading-relaxed text-slate-400">{job.description}</p>
                     <div className="flex flex-wrap gap-2">
                       {job.tags.map((tag) => (
@@ -87,7 +87,7 @@ export default function ExperienceSection() {
           transition={{ duration: 0.5 }}
           className="mb-8 mt-24 text-center text-xl font-bold text-white"
         >
-          Previous <span className="gradient-text">Experience</span>
+          Previous <span className="text-brand-ochre">Experience</span>
         </motion.h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {previousExperience.map((job, i) => {
@@ -99,11 +99,11 @@ export default function ExperienceSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ delay: i * 0.08, duration: 0.5 }}
-                className="glass p-5 transition-all hover:-translate-y-1 hover:border-cyan-400/40"
+                className="glass p-5 transition-all hover:-translate-y-1 hover:border-brand-ochre/40"
               >
-                <Icon className="mb-3 h-6 w-6 text-cyan-400" aria-hidden />
+                <Icon className="mb-3 h-6 w-6 text-brand-ochre" aria-hidden />
                 <h4 className="text-sm font-bold text-white">{job.role}</h4>
-                <p className="text-sm text-indigo-400">{job.company}</p>
+                <p className="text-sm text-brand-clay">{job.company}</p>
                 <p className="mt-2 font-mono text-[11px] text-slate-500">
                   {job.period} · {job.type}
                 </p>

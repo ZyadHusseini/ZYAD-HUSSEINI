@@ -248,12 +248,12 @@ export default function TerminalSection() {
   };
 
   const colour = (k: Line["kind"]) =>
-    k === "input" ? "text-cyan-300" : k === "error" ? "text-rose-300" : k === "note" ? "text-slate-500" : "text-slate-300";
+    k === "input" ? "text-brand-ochre" : k === "error" ? "text-rose-300" : k === "note" ? "text-slate-500" : "text-slate-300";
 
   return (
     <section id="terminal" className="relative scroll-mt-20 overflow-hidden py-24 md:py-32">
       <div
-        className="ambient animate-drift-a absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl"
+        className="ambient animate-drift-a absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-brand-gold/10 blur-3xl"
         aria-hidden
       />
       <div className="relative mx-auto max-w-3xl px-6">
@@ -267,9 +267,9 @@ export default function TerminalSection() {
           className="mx-auto mt-8 max-w-2xl text-center leading-relaxed text-slate-400"
         >
           {t("terminalIntroA")}{" "}
-          <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-cyan-300">help</code>{" "}
+          <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-brand-ochre">help</code>{" "}
           {t("terminalIntroB")}{" "}
-          <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-cyan-300">why-hire-zyad</code>{t("terminalIntroC")}
+          <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-brand-ochre">why-hire-zyad</code>{t("terminalIntroC")}
         </motion.p>
 
         <motion.div
@@ -323,7 +323,7 @@ export default function TerminalSection() {
                 // below 16px, and never zooms back out. The terminal body is 13px,
                 // so the input alone is bumped to 16px on small screens and returns
                 // to matching the output above sm.
-                className="flex-1 bg-transparent text-base text-slate-200 caret-cyan-300 outline-none placeholder:text-slate-600 sm:text-[13px]"
+                className="flex-1 bg-transparent text-base text-slate-200 caret-brand-ochre outline-none placeholder:text-slate-600 sm:text-[13px]"
                 placeholder={t("typeACommand")}
               />
             </form>
@@ -339,7 +339,7 @@ export default function TerminalSection() {
                 submit(c);
                 inputRef.current?.focus();
               }}
-              className="rounded-full border border-white/10 px-3 py-1.5 font-mono text-xs text-slate-400 transition-colors hover:border-cyan-400/40 hover:text-white"
+              className="rounded-full border border-white/10 px-3 py-1.5 font-mono text-xs text-slate-400 transition-colors hover:border-brand-ochre/40 hover:text-white"
             >
               {c}
             </button>

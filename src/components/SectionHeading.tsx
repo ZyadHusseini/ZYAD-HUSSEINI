@@ -22,10 +22,10 @@ export default function SectionHeading({ eyebrow, title, align = "center" }: Pro
       <p className="eyebrow mb-4">{eyebrow}</p>
       <h2 className="text-4xl font-bold text-white md:text-5xl">
         {words.join(" ")}{words.length > 0 ? " " : ""}
-        <span className="gradient-text">{last}</span>
+        <span className="text-brand-ochre">{last}</span>
       </h2>
       <div
-        className={`mt-6 h-1 w-16 rounded-full bg-gradient-to-r from-indigo-400 to-cyan-400 ${
+        className={`mt-6 h-1 w-16 rounded-full bg-gradient-to-r from-brand-ochre to-brand-garnet ${
           align === "center" ? "mx-auto" : ""
         }`}
         aria-hidden

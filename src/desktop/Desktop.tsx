@@ -76,7 +76,7 @@ export default function Desktop() {
   if (!workspace) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center px-6 py-16">
-        <p className="text-sm font-medium text-cyan-300">{identity.name}</p>
+        <p className="text-sm font-medium text-brand-ochre">{identity.name}</p>
         <h1 className="mt-3 text-center text-3xl font-bold text-white md:text-4xl">
           What are you here for?
         </h1>
@@ -94,11 +94,11 @@ export default function Desktop() {
                 key={w.id}
                 type="button"
                 onClick={() => setWorkspace(w.id)}
-                className="group rounded-xl border border-white/10 bg-white/[0.03] p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/40 hover:bg-white/[0.06]"
+                className="group rounded-xl border border-white/10 bg-white/[0.03] p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-ochre/40 hover:bg-white/[0.06]"
               >
                 <span className="flex items-center gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5">
-                    <Icon className="h-4 w-4 text-cyan-300" aria-hidden />
+                    <Icon className="h-4 w-4 text-brand-ochre" aria-hidden />
                   </span>
                   <span className="text-base font-semibold text-white">{w.label}</span>
                   <span className="ml-auto text-xs text-slate-500">{count} apps</span>
@@ -132,7 +132,7 @@ export default function Desktop() {
       <header className="absolute inset-x-0 top-0 z-[999] flex h-14 items-center gap-3 border-b border-white/10 bg-slate-950/80 px-4 backdrop-blur-xl">
         <a
           href="/"
-          className="flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-cyan-300"
+          className="flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-brand-ochre"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
           {identity.name}
@@ -142,7 +142,7 @@ export default function Desktop() {
           <button
             type="button"
             onClick={surprise}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-brand-ochre/40 hover:text-white"
           >
             <Shuffle className="h-3.5 w-3.5" aria-hidden />
             Surprise me
@@ -153,7 +153,7 @@ export default function Desktop() {
               setWorkspace(null);
               setWindows([]);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-brand-ochre/40 hover:text-white"
           >
             <LayoutGrid className="h-3.5 w-3.5" aria-hidden />
             Switch
@@ -174,7 +174,7 @@ export default function Desktop() {
                   onClick={() => isMobile && open(app)}
                   onKeyDown={(e) => e.key === "Enter" && open(app)}
                   title={`${app.name} — ${isMobile ? "tap" : "double-click"} to open`}
-                  className="group flex w-full flex-col items-center gap-2 rounded-xl p-3 text-center transition-colors hover:bg-white/[0.06] focus:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50"
+                  className="group flex w-full flex-col items-center gap-2 rounded-xl p-3 text-center transition-colors hover:bg-white/[0.06] focus:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ochre/50"
                 >
                   <span
                     className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${app.gradient} shadow-lg transition-transform duration-200 group-hover:scale-105`}
@@ -227,7 +227,7 @@ export default function Desktop() {
                 className={`flex shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                   w.minimised
                     ? "border-white/10 text-slate-400 hover:text-white"
-                    : "border-cyan-400/40 bg-cyan-400/10 text-white"
+                    : "border-brand-ochre/40 bg-brand-ochre/10 text-white"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" aria-hidden />

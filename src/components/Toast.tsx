@@ -39,7 +39,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.96 }}
               transition={{ duration: 0.25 }}
-              className="glass flex items-center gap-2.5 px-5 py-3 text-sm text-white shadow-lg shadow-indigo-500/10"
+              className="glass flex items-center gap-2.5 px-5 py-3 text-sm text-white shadow-lg shadow-brand-ochre/10"
             >
               <CheckCircle2 className="h-4 w-4 text-accent-emerald" aria-hidden />
               {toast.message}

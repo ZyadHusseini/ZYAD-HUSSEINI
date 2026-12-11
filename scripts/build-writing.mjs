@@ -99,11 +99,11 @@ function render(body) {
 }
 
 const CSS = `
-:root{--bg:#05070d;--fg:#e2e8f0;--dim:#94a3b8;--faint:#64748b;--line:rgba(148,163,184,.16);--accent:#a78bfa}
+:root{--bg:#0b0a09;--fg:#f7f2ec;--dim:#a79d92;--faint:#8a8178;--line:rgba(217,154,78,.18);--accent:#d99a4e}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.75 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 5rem}
-a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(167,139,250,.35)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(217,154,78,.4)}
 a:hover{border-bottom-color:var(--accent)}
 nav{display:flex;gap:1.25rem;font-size:.875rem;margin-bottom:3.5rem}
 nav a{color:var(--faint);border:0}

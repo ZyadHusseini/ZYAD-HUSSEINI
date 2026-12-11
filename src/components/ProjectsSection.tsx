@@ -50,7 +50,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         onMouseLeave={handleLeave}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         whileHover={{ y: -6 }}
-        className="glass group block h-full w-full p-6 text-left transition-colors hover:border-indigo-400/50 hover:shadow-[0_0_32px_rgba(99,102,241,0.18)]"
+        className="glass group block h-full w-full p-6 text-left transition-colors hover:border-brand-ochre/50 hover:shadow-[0_0_32px_rgba(217,154,78,0.18)]"
         aria-haspopup="dialog"
         aria-label={`Open case study: ${project.title}`}
       >
@@ -64,7 +64,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
             {project.year}
           </span>
         </div>
-        <h3 className="mb-2 text-lg font-bold text-white transition-colors group-hover:text-cyan-300">
+        <h3 className="mb-2 text-lg font-bold text-white transition-colors group-hover:text-brand-ochre">
           {project.title}
         </h3>
         <p className="mb-4 text-sm leading-relaxed text-slate-400 [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] overflow-hidden">
@@ -164,7 +164,7 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
             {project.tools.map((tool) => (
               <span
                 key={tool}
-                className="rounded-full border border-cyan-400/20 bg-cyan-400/5 px-3 py-1 font-mono text-xs text-cyan-300"
+                className="rounded-full border border-brand-ochre-soft/20 bg-brand-ochre/5 px-3 py-1 font-mono text-xs text-brand-ochre"
               >
                 {tool}
               </span>
@@ -184,7 +184,7 @@ export default function ProjectsSection() {
 
   return (
     <section id="projects" className="relative scroll-mt-20 overflow-hidden bg-bg-secondary py-24 md:py-32">
-      <div className="ambient animate-drift-c absolute bottom-0 right-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" aria-hidden />
+      <div className="ambient animate-drift-c absolute bottom-0 right-0 h-96 w-96 rounded-full bg-brand-ochre/10 blur-3xl" aria-hidden />
       <div className="relative mx-auto max-w-6xl px-6">
         <SectionHeading eyebrow={t("ProjectsSectionEyebrow")} title={t("ProjectsSectionTitle")} />
 
@@ -198,7 +198,7 @@ export default function ProjectsSection() {
               aria-pressed={filter === f.id}
               className={`rounded-full px-5 py-2 text-sm font-medium transition-all ${
                 filter === f.id
-                  ? "bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow-[0_0_20px_rgba(99,102,241,0.35)]"
+                  ? "bg-gradient-to-r from-brand-ochre to-brand-garnet text-white shadow-[0_0_20px_rgba(217,154,78,0.35)]"
                   : "glass text-slate-400 hover:border-white/25 hover:text-white"
               }`}
             >

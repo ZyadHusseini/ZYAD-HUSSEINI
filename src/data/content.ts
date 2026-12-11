@@ -225,14 +225,14 @@ export interface SkillItem {
 }
 
 export const skills: SkillItem[] = [
-  { name: "Power BI", category: "Analytics", icon: BarChart3, gradient: "from-amber-400 to-orange-500", level: 95 },
-  { name: "DAX", category: "Analytics", icon: Sigma, gradient: "from-indigo-400 to-violet-500", level: 88 },
-  { name: "Python", category: "Programming", icon: Code2, gradient: "from-cyan-400 to-blue-500", level: 90 },
-  { name: "STATA", category: "Statistics", icon: LineChart, gradient: "from-emerald-400 to-teal-500", level: 85 },
-  { name: "R", category: "Statistics", icon: Activity, gradient: "from-sky-400 to-indigo-500", level: 78 },
-  { name: "C++", category: "Programming", icon: Braces, gradient: "from-purple-400 to-fuchsia-500", level: 75 },
-  { name: "MS Office", category: "Tools", icon: FileSpreadsheet, gradient: "from-green-400 to-emerald-500", level: 96 },
-  { name: "SQL", category: "Database", icon: Database, gradient: "from-rose-400 to-pink-500", level: 86 },
+  { name: "Power BI", category: "Analytics", icon: BarChart3, gradient: "from-brand-ochre-soft to-brand-clay", level: 95 },
+  { name: "DAX", category: "Analytics", icon: Sigma, gradient: "from-brand-ochre to-brand-clay", level: 88 },
+  { name: "Python", category: "Programming", icon: Code2, gradient: "from-brand-indigo to-brand-ochre", level: 90 },
+  { name: "STATA", category: "Statistics", icon: LineChart, gradient: "from-brand-gold to-brand-ochre", level: 85 },
+  { name: "R", category: "Statistics", icon: Activity, gradient: "from-brand-indigo to-brand-gold", level: 78 },
+  { name: "C++", category: "Programming", icon: Braces, gradient: "from-brand-garnet to-brand-garnet-soft", level: 75 },
+  { name: "MS Office", category: "Tools", icon: FileSpreadsheet, gradient: "from-brand-gold to-brand-ochre", level: 96 },
+  { name: "SQL", category: "Database", icon: Database, gradient: "from-brand-clay to-brand-garnet", level: 86 },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -376,7 +376,7 @@ export const projects: Project[] = [
       "Multi-label NLP model classifying skin conditions from beauty product descriptions, judged on carbon cost as well as accuracy. Presented at L'Oréal HQ in Paris.",
     tools: ["Python", "PyTorch", "Transformers", "LightGBM", "CodeCarbon"],
     icon: Sparkles,
-    gradient: "from-pink-400 to-rose-500",
+    gradient: "from-brand-clay to-brand-garnet",
     caseStudy: {
       problem:
         "L'Oréal set a hackathon with an unusual scoring rule: classify skin conditions from beauty product descriptions, but be judged on model size and CO₂ emissions alongside F1. Chasing accuracy alone would lose. The data made it harder — 6,240 LLM-labelled products, dozens of binary labels at once, and severe class imbalance where some labels appeared only a handful of times.",
@@ -394,7 +394,7 @@ export const projects: Project[] = [
       "PyTorch LSTM classifying e-commerce products from their page text — tokenisation and embeddings through to inference on unseen listings.",
     tools: ["PyTorch", "LSTM", "NLTK", "NLP"],
     icon: Braces,
-    gradient: "from-violet-400 to-purple-500",
+    gradient: "from-brand-garnet to-brand-clay",
     caseStudy: {
       problem:
         "Product pages are messy free text — title and description mixing marketing language with specifications — and the task was to infer a product's category from that text alone, without any structured fields to lean on.",
@@ -412,7 +412,7 @@ export const projects: Project[] = [
       "Econometrics research paper testing whether a rising renewable energy share accelerates GDP per capita growth.",
     tools: ["Econometrics", "STATA", "Panel Data", "2SLS"],
     icon: Leaf,
-    gradient: "from-emerald-400 to-teal-500",
+    gradient: "from-brand-gold to-brand-ochre",
     caseStudy: {
       problem:
         "Clean energy is widely assumed to be good for growth, but the empirical literature disagrees on whether that holds in the short run — and the answer shapes how aggressively a country should sequence its energy transition.",
@@ -430,7 +430,7 @@ export const projects: Project[] = [
       "Sector-by-sector descriptive statistics across all 100 Nasdaq constituents. Three-person team project.",
     tools: ["Descriptive Statistics", "Financial Analysis", "Excel"],
     icon: CandlestickChart,
-    gradient: "from-indigo-400 to-violet-500",
+    gradient: "from-brand-ochre to-brand-clay",
     caseStudy: {
       problem:
         "The Nasdaq 100 is dominated by a handful of mega-caps, so index-level headlines say little about what is actually happening underneath. Comparing individual stocks against the index needs structured, like-for-like statistics.",
@@ -447,7 +447,7 @@ export const projects: Project[] = [
     description: "System to manage and monitor job-search progress.",
     tools: ["Python", "Database", "Automation"],
     icon: Briefcase,
-    gradient: "from-cyan-400 to-blue-500",
+    gradient: "from-brand-indigo to-brand-ochre",
     caseStudy: {
       problem:
         "An active job search means dozens of applications across companies, stages, and deadlines — spreadsheets get stale and follow-ups slip through.",
@@ -464,7 +464,7 @@ export const projects: Project[] = [
     description: "Personal finance app tracking expenses, income, and goals.",
     tools: ["Python", "Data Visualization", "Finance"],
     icon: Wallet,
-    gradient: "from-emerald-400 to-cyan-500",
+    gradient: "from-brand-gold to-brand-ochre-soft",
     caseStudy: {
       problem:
         "Managing personal finances across two countries and currencies — without a clear picture of where money actually goes, budgeting is guesswork.",
@@ -481,7 +481,7 @@ export const projects: Project[] = [
     description: "Multiple dashboards for financial data visualization built during the internship.",
     tools: ["Power BI", "DAX", "Financial Analytics"],
     icon: BarChart3,
-    gradient: "from-amber-400 to-orange-500",
+    gradient: "from-brand-ochre-soft to-brand-clay",
     caseStudy: {
       problem:
         "Financial teams at EFG Hermes needed complex datasets turned into visuals that analysts and decision-makers could actually read at a glance.",
@@ -498,7 +498,7 @@ export const projects: Project[] = [
     description: "Cash-flow statement connected to an ERP system in Power BI for AR CORP.",
     tools: ["Power BI", "ERP", "Business Intelligence"],
     icon: Workflow,
-    gradient: "from-purple-400 to-indigo-500",
+    gradient: "from-brand-garnet to-brand-ochre",
     caseStudy: {
       problem:
         "AR CORP's cash-flow reporting was manual and disconnected from the ERP system — slow to produce and out of date by the time it was read.",
@@ -516,7 +516,7 @@ export const projects: Project[] = [
       "Full marketing plan and progress report for the Elevate brand. Six-person team project.",
     tools: ["Market Research", "Segmentation", "Positioning", "Strategy"],
     icon: Megaphone,
-    gradient: "from-rose-400 to-pink-500",
+    gradient: "from-brand-clay to-brand-garnet",
     caseStudy: {
       problem:
         "Elevate needed a marketing plan grounded in evidence rather than instinct — who the customer actually is, where the brand sits against competitors, and which moves deserve budget first.",
@@ -533,7 +533,7 @@ export const projects: Project[] = [
     description: "Fully functional game demonstrating OOP skills.",
     tools: ["C++", "Game Development", "OOP"],
     icon: Gamepad2,
-    gradient: "from-fuchsia-400 to-purple-500",
+    gradient: "from-brand-garnet-soft to-brand-garnet",
     caseStudy: {
       problem:
         "Object-oriented programming concepts only stick when you build something real with them — a game is the classic stress test.",
@@ -578,7 +578,7 @@ export const ventures: Venture[] = [
     url: "https://www.pnmagency.com",
     displayUrl: "pnmagency.com",
     icon: PenTool,
-    gradient: "from-rose-400 to-red-500",
+    gradient: "from-brand-garnet to-brand-garnet",
     socials: [
       { label: "PNM Agency on Instagram", url: "https://www.instagram.com/pnmagency1/", icon: Instagram },
     ],
@@ -591,7 +591,7 @@ export const ventures: Venture[] = [
     url: "https://www.pnmholding.com",
     displayUrl: "pnmholding.com",
     icon: Truck,
-    gradient: "from-amber-400 to-orange-500",
+    gradient: "from-brand-ochre-soft to-brand-clay",
     socials: [
       { label: "Pack N Move on Instagram", url: "https://www.instagram.com/packandmove", icon: Instagram },
       { label: "Pack N Move on Facebook", url: "https://www.facebook.com/packandmove", icon: Facebook },
@@ -604,7 +604,7 @@ export const ventures: Venture[] = [
     url: "https://navi.geo-ed.tech/landing",
     displayUrl: "navi.geo-ed.tech",
     icon: GraduationCap,
-    gradient: "from-indigo-400 to-blue-500",
+    gradient: "from-brand-indigo to-brand-ochre",
   },
   {
     name: "Matgarak",
@@ -613,7 +613,7 @@ export const ventures: Venture[] = [
     url: "https://matgarak.com",
     displayUrl: "matgarak.com",
     icon: Store,
-    gradient: "from-emerald-400 to-teal-500",
+    gradient: "from-brand-gold to-brand-ochre",
   },
   {
     name: "Qemto",
@@ -622,7 +622,7 @@ export const ventures: Venture[] = [
     url: "https://kemto-egx.vercel.app",
     displayUrl: "kemto-egx.vercel.app",
     icon: BrainCircuit,
-    gradient: "from-cyan-400 to-indigo-500",
+    gradient: "from-brand-indigo to-brand-ochre",
   },
 ];
 

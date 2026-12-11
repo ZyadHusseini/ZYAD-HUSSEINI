@@ -216,7 +216,7 @@ export default function CommandPalette() {
             </div>
 
             <div className="flex items-center gap-2 border-b border-white/10 px-4">
-              <span className="text-cyan-400" aria-hidden>
+              <span className="text-brand-ochre" aria-hidden>
                 &gt;
               </span>
               <input
@@ -251,7 +251,7 @@ export default function CommandPalette() {
                       }`}
                     >
                       <Icon
-                        className={`h-4 w-4 shrink-0 ${i === selected ? "text-cyan-400" : "text-slate-500"}`}
+                        className={`h-4 w-4 shrink-0 ${i === selected ? "text-brand-ochre" : "text-slate-500"}`}
                         aria-hidden
                       />
                       <span className="flex-1">{cmd.label}</span>
