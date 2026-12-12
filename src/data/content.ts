@@ -58,6 +58,8 @@ export const identity = {
    *  it, and the hub every DOI below is attached to. */
   orcid: "https://orcid.org/0009-0006-5937-480X",
   orcidId: "0009-0006-5937-480X",
+  /** Public Scholar profile. Verified against the aucegypt.edu address. */
+  scholar: "https://scholar.google.com/citations?user=xJnNrJcAAAAJ",
   zenodo: "https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220009-0006-5937-480X%22",
   instagram: "https://www.instagram.com/Electro_zyad",
   /** Single published contact number. wa.me needs full international

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Fingerprint } from "lucide-react";
+import { ExternalLink, Fingerprint, GraduationCap } from "lucide-react";
 import { identity, publications } from "../data/localized";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -35,6 +35,16 @@ export default function PublicationsList() {
             under my ORCID record.
           </p>
         </div>
+        <div className="flex flex-wrap gap-2">
+        <a
+          href={identity.scholar}
+          target="_blank"
+          rel="noreferrer me"
+          className="glass inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:border-brand-ochre/50"
+        >
+          <GraduationCap className="h-4 w-4 text-brand-ochre" aria-hidden />
+          Google Scholar
+        </a>
         <a
           href={identity.orcid}
           target="_blank"
@@ -44,6 +54,7 @@ export default function PublicationsList() {
           <Fingerprint className="h-4 w-4 text-brand-ochre" aria-hidden />
           ORCID {identity.orcidId}
         </a>
+        </div>
       </div>
 
       <ol className="mt-8 space-y-3">

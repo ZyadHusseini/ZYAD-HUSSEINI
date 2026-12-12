@@ -219,6 +219,7 @@ Seven papers on Zenodo, each with a registered DOI, collected under ORCID
 
 - ORCID: https://orcid.org/0009-0006-5937-480X
 - ORCID: https://orcid.org/0009-0006-5937-480X
+- Google Scholar: https://scholar.google.com/citations?user=xJnNrJcAAAAJ
 - Zenodo: all papers above resolve via doi.org
 - LinkedIn: https://www.linkedin.com/in/zyadmhr/
 - GitHub: https://github.com/ZyadHusseini
