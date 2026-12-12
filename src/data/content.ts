@@ -53,6 +53,12 @@ export const identity = {
   linkedin: "https://www.linkedin.com/in/zyadmhr/",
   github: "https://github.com/ZyadHusseini",
   linktree: "https://linktr.ee/zyadmhrhusseini",
+  /** Permanent researcher identifier. The strongest external anchor the site
+   *  has: an authority record that confirms the identity rather than asserting
+   *  it, and the hub every DOI below is attached to. */
+  orcid: "https://orcid.org/0009-0006-5937-480X",
+  orcidId: "0009-0006-5937-480X",
+  zenodo: "https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220009-0006-5937-480X%22",
   instagram: "https://www.instagram.com/Electro_zyad",
   /** Single published contact number. wa.me needs full international
    *  format with no plus sign or spaces. */
@@ -1098,6 +1104,94 @@ export const languages: Language[] = [
 /* ------------------------------------------------------------------ */
 /* Navigation                                                          */
 /* ------------------------------------------------------------------ */
+
+export interface Publication {
+  title: string;
+  /** Bare DOI; the resolver URL is derived, never stored twice. */
+  doi: string;
+  year: string;
+  venue: string;
+  /** Every author in submission order. Zyad is marked rather than assumed. */
+  authors: string[];
+  solo: boolean;
+}
+
+/**
+ * Work published on Zenodo, each with a DOI.
+ *
+ * A DOI is what turns a file on this site into a citable object: it is
+ * registered with DataCite, harvested by OpenAIRE and picked up by Google
+ * Scholar, and it resolves independently of whether this domain exists. Listing
+ * them here keeps the site, ORCID and Zenodo pointing at one another instead of
+ * each making a claim in isolation.
+ *
+ * Co-authors are named in full. A paper written by six people that lists one is
+ * not a credential, it is a misrepresentation.
+ */
+export const publications: Publication[] = [
+  {
+    title: "The Impact of Renewable Energy Adoption on Economic Growth",
+    doi: "10.5281/zenodo.25108753",
+    year: "2025",
+    venue: "Econometrics research paper · The American University in Cairo",
+    authors: ["Zyad Husseini"],
+    solo: true,
+  },
+  {
+    title:
+      "What Is the Real Meaning of Development? Do the Millennium Development Goals Fit With These Meanings?",
+    doi: "10.5281/zenodo.25108857",
+    year: "2024",
+    venue: "Development economics · The American University in Cairo",
+    authors: ["Zyad Husseini"],
+    solo: true,
+  },
+  {
+    title: "Economic Development in Argentina: An Analysis of Development Trends",
+    doi: "10.5281/zenodo.25108899",
+    year: "2024",
+    venue: "Development economics term paper · The American University in Cairo",
+    authors: ["Zyad Husseini"],
+    solo: true,
+  },
+  {
+    title:
+      "Kadrey v. Meta Platforms: Copyright, Generative AI and the Use of Protected Works in Training Data",
+    doi: "10.5281/zenodo.25108920",
+    year: "2024",
+    venue: "ECON 405001 · The American University in Cairo",
+    authors: ["Hager Hamdan", "Mahmoud Nasr", "Zyad Husseini"],
+    solo: false,
+  },
+  {
+    title: "Applying Marx's Communist Manifesto: What Happened on the Ground",
+    doi: "10.5281/zenodo.25108916",
+    year: "2024",
+    venue: "ECON 409102, History of Economic Thought · The American University in Cairo",
+    authors: ["Ahmad Askar", "Ahmad Hisham", "Farida Tammam", "Zeina El-Beih", "Zyad Husseini"],
+    solo: false,
+  },
+  {
+    title:
+      "Descriptive Statistics of the Nasdaq 100: Sector Performance, Volatility and Risk Behaviour",
+    doi: "10.5281/zenodo.25108923",
+    year: "2025",
+    venue: "Financial Economics · The American University in Cairo",
+    authors: ["Omnia Mohamed", "Hussein Shabana", "Zyad Husseini"],
+    solo: false,
+  },
+  {
+    title: "Elevate: Marketing Plan and Progress Report",
+    doi: "10.5281/zenodo.25108926",
+    year: "2025",
+    venue: "MKTG 2101 · The American University in Cairo",
+    authors: [
+      "Mahmoud Maged Nasr", "Malak Abbas", "Mohamed Elsaid",
+      "Salma Ezzeldin", "Zeina Sherif Fawzy", "Zyad Husseini",
+    ],
+    solo: false,
+  },
+];
 
 export const navLinks = [
   { id: "about", label: "About" },

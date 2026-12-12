@@ -3,6 +3,7 @@ import { Building2, Download, Quote } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { t } from "../i18n/ui";
 import { researchPapers } from "../data/localized";
+import PublicationsList from "./PublicationsList";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -131,6 +132,7 @@ export default function ResearchSection() {
           ))}
         </div>
       </div>
-    </section>
+            <PublicationsList />
+      </section>
   );
 }

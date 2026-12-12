@@ -42,11 +42,14 @@ export const credentials = overlay(en.credentials, pack?.credentials);
 export const languages = overlay(en.languages, pack?.languages);
 export const navLinks = overlay(en.navLinks, pack?.navLinks);
 
+// Not translated: titles, author names and DOIs are identical in every locale.
+export const publications = en.publications;
+
 // Not translated: structural or already language-neutral.
 export { navPrimaryIds } from "./content";
 export type {
   Accent, TextSegment, FaqItem, Stat, SkillItem, JobType, Job, PreviousJob,
   ProjectCategory, CaseStudy, Project, VentureSocial, Venture, EsportsClip,
   CompanyRelation, Company, ResearchAsset, ResearchFinding, ResearchPaper,
-  EducationItem, Credential, LanguageLevel, Language,
+  EducationItem, Credential, LanguageLevel, Language, Publication,
 } from "./content";

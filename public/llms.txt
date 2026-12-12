@@ -190,9 +190,36 @@ page and in the essays above.
 
 https://www.zyadhusseini.com/desktop/
 
+## Published work (DOIs)
+
+Seven papers on Zenodo, each with a registered DOI, collected under ORCID
+0009-0006-5937-480X. DOIs resolve independently of this site.
+
+- The Impact of Renewable Energy Adoption on Economic Growth (2025)
+  Zyad Husseini. https://doi.org/10.5281/zenodo.25108753
+- What Is the Real Meaning of Development? Do the Millennium Development Goals
+  Fit With These Meanings? (2024)
+  Zyad Husseini. https://doi.org/10.5281/zenodo.25108857
+- Economic Development in Argentina: An Analysis of Development Trends (2024)
+  Zyad Husseini. https://doi.org/10.5281/zenodo.25108899
+- Kadrey v. Meta Platforms: Copyright, Generative AI and the Use of Protected
+  Works in Training Data (2024)
+  Hager Hamdan, Mahmoud Nasr, Zyad Husseini. https://doi.org/10.5281/zenodo.25108920
+- Applying Marx's Communist Manifesto: What Happened on the Ground (2024)
+  Ahmad Askar, Ahmad Hisham, Farida Tammam, Zeina El-Beih, Zyad Husseini.
+  https://doi.org/10.5281/zenodo.25108916
+- Descriptive Statistics of the Nasdaq 100: Sector Performance, Volatility and
+  Risk Behaviour (2025)
+  Omnia Mohamed, Hussein Shabana, Zyad Husseini. https://doi.org/10.5281/zenodo.25108923
+- Elevate: Marketing Plan and Progress Report (2025)
+  Mahmoud Maged Nasr, Malak Abbas, Mohamed Elsaid, Salma Ezzeldin,
+  Zeina Sherif Fawzy, Zyad Husseini. https://doi.org/10.5281/zenodo.25108926
+
 ## Profiles
 
 - ORCID: https://orcid.org/0009-0006-5937-480X
+- ORCID: https://orcid.org/0009-0006-5937-480X
+- Zenodo: all papers above resolve via doi.org
 - LinkedIn: https://www.linkedin.com/in/zyadmhr/
 - GitHub: https://github.com/ZyadHusseini
 - Linktree: https://linktr.ee/zyadmhrhusseini
