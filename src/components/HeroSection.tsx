@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Github, Link, Linkedin, Mail } from "lucide-react";
+import { Database, Fingerprint, Github, GraduationCap, Instagram, Link, Linkedin, Mail } from "lucide-react";
 import { identity } from "../data/localized";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -139,10 +139,18 @@ export default function HeroSection({ started }: { started: boolean }) {
           </a>
         </motion.div>
 
-        <motion.div {...reveal(0.7)} className="mt-12 flex items-center gap-4">
+        <motion.div {...reveal(0.7)} className="mt-12 flex flex-wrap items-center gap-3">
+          {/* Scholarly identifiers lead: ORCID, Scholar and Zenodo are the links
+              that let an outside system confirm who this is, rather than
+              profiles that only restate it. rel="me" marks them as the same
+              person's, which is what the identity consumers read. */}
           {[
+            { href: identity.orcid, icon: Fingerprint, label: "ORCID" },
+            { href: identity.scholar, icon: GraduationCap, label: "Google Scholar" },
+            { href: identity.zenodo, icon: Database, label: "Zenodo publications" },
             { href: identity.linkedin, icon: Linkedin, label: "LinkedIn" },
             { href: identity.github, icon: Github, label: "GitHub" },
+            { href: identity.instagram, icon: Instagram, label: "Instagram" },
             { href: identity.linktree, icon: Link, label: "Linktree" },
             { href: `mailto:${identity.email}`, icon: Mail, label: "Email" },
           ].map(({ href, icon: Icon, label }) => (
@@ -150,8 +158,9 @@ export default function HeroSection({ started }: { started: boolean }) {
               key={label}
               href={href}
               target={href.startsWith("http") ? "_blank" : undefined}
-              rel="noreferrer"
+              rel={href.startsWith("http") ? "noreferrer me" : undefined}
               aria-label={label}
+              title={label}
               className="glass p-3 text-slate-400 transition-all hover:-translate-y-1 hover:border-brand-ochre/50 hover:text-white"
             >
               <Icon className="h-5 w-5" aria-hidden />
