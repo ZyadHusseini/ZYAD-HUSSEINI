@@ -7,22 +7,27 @@ import {
   BrainCircuit,
   Briefcase,
   CandlestickChart,
+  Cloud,
   Code2,
   Database,
   Facebook,
+  FileCheck,
   FileSpreadsheet,
   FileText,
   FileType,
   Gamepad2,
   GraduationCap,
   Instagram,
+  Languages,
   LayoutDashboard,
   Leaf,
   LineChart,
   Megaphone,
   Package,
   PenTool,
+  Scale,
   Sheet,
+  ShieldCheck,
   Sigma,
   Sparkles,
   Store,
@@ -1075,16 +1080,43 @@ export interface Credential {
   year: string;
   kind: "certification" | "achievement";
   icon: LucideIcon;
+  /** Public verification page — Credly, DataCamp, Udacity, the issuer's own
+   *  transcript. A credential that links to the body that issued it is worth
+   *  far more than a line of text, and each is an outbound link to an
+   *  authority domain. */
+  url?: string;
+  /** Issuer-published badge image (Credly). Only the ones with a genuine
+   *  public badge carry this; the rest render icon-only. */
+  badge?: string;
 }
 
 export const credentials: Credential[] = [
-  { title: "Microsoft Certified", issuer: "Microsoft", year: "—", kind: "certification", icon: Award },
-  { title: "Associate Data Engineer in SQL", issuer: "DataCamp", year: "2026", kind: "certification", icon: Database },
-  { title: "McKinsey Forward Program", issuer: "McKinsey & Company", year: "2026", kind: "certification", icon: GraduationCap },
-  { title: "Economics Course", issuer: "ITC & United Nations", year: "2024", kind: "certification", icon: GraduationCap },
-  { title: "CMA Part One", issuer: "IMA", year: "2024", kind: "certification", icon: Award },
+  // Certifications, newest first. Verified entries carry a url.
+  { title: "Associate Data Engineer in SQL", issuer: "DataCamp", year: "2026", kind: "certification", icon: Database, url: "https://www.datacamp.com/completed/statement-of-accomplishment/track/9c2234c79b7dc3bd2885e53e8ee81ad7f85e84aa" },
+  { title: "McKinsey Forward Program", issuer: "McKinsey & Company", year: "2026", kind: "certification", icon: GraduationCap, url: "https://www.credly.com/badges/92a158db-6b36-41fe-9d45-f69a6d312943/public_url", badge: "/assets/badges/mckinsey-forward.png" },
+  { title: "Microsoft Certified: Azure AI Fundamentals", issuer: "Microsoft", year: "2026", kind: "certification", icon: Cloud, url: "https://www.credly.com/badges/8ff7e884-ec41-4ff7-af77-745e05a36bb5", badge: "/assets/badges/azure-ai-fundamentals.png" },
+  { title: "Microsoft Azure Preparation Course", issuer: "Microsoft", year: "2026", kind: "certification", icon: Cloud, url: "https://learn.microsoft.com/en-us/users/zyadhusseini-8158/transcript" },
+  { title: "AWS AI Practitioner Challenge", issuer: "Udacity", year: "2026", kind: "certification", icon: BrainCircuit, url: "https://www.udacity.com/certificate/e/a6f317b0-2ff8-11f1-a9da-6b72b0f1a3a6" },
+  { title: "AWS Scholars Program — Build Your First AI Productivity App", issuer: "Amazon Web Services (AWS)", year: "2026", kind: "certification", icon: Cloud },
+  { title: "AI Fundamentals Certification Exam", issuer: "DataCamp", year: "2026", kind: "certification", icon: BrainCircuit },
+  { title: "KNIME Data Science Certification Exam", issuer: "KNIME", year: "2026", kind: "certification", icon: Workflow },
+  { title: "Professional Scrum Master I (PSM I)", issuer: "Scrum.org", year: "2025", kind: "certification", icon: ShieldCheck, url: "https://www.credly.com/badges/1e6bcf3f-43aa-460f-978b-629b71db8011/public_url", badge: "/assets/badges/psm-i.png" },
+  { title: "KNIME Fundamentals", issuer: "DataCamp", year: "2025", kind: "certification", icon: Workflow },
+  { title: "Data Analyst in Power BI", issuer: "DataCamp", year: "2025", kind: "certification", icon: BarChart3 },
+  { title: "PSM I Certification Preparation Course", issuer: "Scrum.org", year: "2025", kind: "certification", icon: Workflow, url: "https://kedge.digitalbadges.skillsoft.com/68644524-18c3-4838-b7df-a45965fa96a7" },
+  { title: "Graduation Certificate — BA Econometrics & Quantitative Economics", issuer: "The American University in Cairo", year: "2025", kind: "certification", icon: GraduationCap },
+  { title: "CopyrightX", issuer: "Harvard Law School", year: "2025", kind: "certification", icon: Scale, url: "https://hlscopyrightx.com/verify/131B" },
+  { title: "Introduction to Programming Using Python", issuer: "DataCamp", year: "2025", kind: "certification", icon: Code2, url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/62d4b6df2f0136413737ef864d3c98c0a91f2a3b" },
+  { title: "Generative AI for Business Leaders", issuer: "LinkedIn", year: "2025", kind: "certification", icon: Sparkles },
+  { title: "Audit Simulation", issuer: "PwC", year: "2025", kind: "certification", icon: FileCheck },
+  { title: "Future Leaders in the World of Work", issuer: "ITCILO (International Training Centre of the ILO)", year: "2024", kind: "certification", icon: Briefcase },
+  { title: "The Assessment of Sustainability Knowledge", issuer: "Sulitest", year: "2024", kind: "certification", icon: Leaf },
+  { title: "Certified Management Accountant (CMA) — Part One", issuer: "IMA", year: "2024", kind: "certification", icon: Award },
+  { title: "IELTS", issuer: "IELTS Official", year: "2019", kind: "certification", icon: Languages },
+
+  // Achievements.
   { title: "EFG Hermes Stock Market Competition — 3rd Place", issuer: "EFG Hermes", year: "2024", kind: "achievement", icon: Trophy },
-  { title: "Finomics Stock Market Competition", issuer: "Finomics", year: "2024", kind: "achievement", icon: CandlestickChart },
+  { title: "Finomics Stock Market Competition", issuer: "Finomics · AUC", year: "2024", kind: "achievement", icon: CandlestickChart },
   { title: "Venture Capital Competition", issuer: "AUC", year: "2023", kind: "achievement", icon: Package },
   { title: "Professional Basketball Player", issuer: "El Haras El Gomhory", year: "2018 – 2024", kind: "achievement", icon: Trophy },
 ];

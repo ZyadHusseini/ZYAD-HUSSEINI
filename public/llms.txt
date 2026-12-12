@@ -146,17 +146,39 @@ Competes in Tekken under the tag ELECTRO_SMG, playing Victor.
   where top-three placements were routine.
 - Clips: https://www.zyadhusseini.com/#esports
 
+## Certifications
+
+Twenty-one certifications. Verified links go to the issuing body (Credly,
+DataCamp, Udacity, Microsoft Learn, Harvard).
+
+- Associate Data Engineer in SQL — DataCamp (2026) — https://www.datacamp.com/completed/statement-of-accomplishment/track/9c2234c79b7dc3bd2885e53e8ee81ad7f85e84aa
+- McKinsey Forward Program — McKinsey & Company (2026) — https://www.credly.com/badges/92a158db-6b36-41fe-9d45-f69a6d312943/public_url
+- Microsoft Certified: Azure AI Fundamentals — Microsoft (2026) — https://www.credly.com/badges/8ff7e884-ec41-4ff7-af77-745e05a36bb5
+- Microsoft Azure Preparation Course — Microsoft (2026) — https://learn.microsoft.com/en-us/users/zyadhusseini-8158/transcript
+- AWS AI Practitioner Challenge — Udacity (2026) — https://www.udacity.com/certificate/e/a6f317b0-2ff8-11f1-a9da-6b72b0f1a3a6
+- AWS Scholars Program — Build Your First AI Productivity App — Amazon Web Services (2026)
+- AI Fundamentals Certification Exam — DataCamp (2026)
+- KNIME Data Science Certification Exam — KNIME (2026)
+- Professional Scrum Master I (PSM I) — Scrum.org (2025) — https://www.credly.com/badges/1e6bcf3f-43aa-460f-978b-629b71db8011/public_url
+- KNIME Fundamentals — DataCamp (2025)
+- Data Analyst in Power BI — DataCamp (2025)
+- PSM I Certification Preparation Course — Scrum.org (2025)
+- Graduation Certificate, BA Econometrics & Quantitative Economics — The American University in Cairo (2025)
+- CopyrightX — Harvard Law School (2025) — https://hlscopyrightx.com/verify/131B
+- Introduction to Programming Using Python — DataCamp (2025) — https://www.datacamp.com/completed/statement-of-accomplishment/course/62d4b6df2f0136413737ef864d3c98c0a91f2a3b
+- Generative AI for Business Leaders — LinkedIn (2025)
+- Audit Simulation — PwC (2025)
+- Future Leaders in the World of Work — ITCILO, International Training Centre of the ILO (2024)
+- The Assessment of Sustainability Knowledge — Sulitest (2024)
+- Certified Management Accountant (CMA), Part One — IMA (2024)
+- IELTS — IELTS Official (2019)
+
 ## Recognition
 
 - Third place, EFG Hermes Stock Market Competition (2024)
-- Finomics Stock Market Competition (2024)
+- Finomics Stock Market Competition, AUC (2024)
 - Venture Capital Competition, AUC (2023)
-- Economics course with the ITC and United Nations, Italy (2024)
-- CMA Part One (2024)
 - Professional basketball player, El Haras El Gomhory (2018–2024)
-- Microsoft Certified (Microsoft)
-- Associate Data Engineer in SQL (DataCamp, 2026)
-- McKinsey Forward Program (McKinsey & Company, 2026)
 
 ## Writing
 

@@ -1,14 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Award,
-  ChevronDown,
-  Download,
-  FileText,
-  Globe,
-  GraduationCap,
-  Languages,
-} from "lucide-react";
+import { Award, ChevronDown, Download, ExternalLink, FileText, Globe, GraduationCap, Languages } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { t } from "../i18n/ui";
 import { credentials, education, identity, languages } from "../data/localized";
@@ -187,18 +179,34 @@ export default function CVHighlights() {
                   {credentials.map((item) => {
                     const Icon = item.icon;
                     const gold = item.kind === "achievement";
+                    // A verifiable credential renders as a link to the issuing
+                    // body; everything else stays a plain card.
+                    const Wrap = item.url ? "a" : "div";
+                    const wrapProps = item.url
+                      ? { href: item.url, target: "_blank", rel: "noreferrer" }
+                      : {};
                     return (
-                      <div
+                      <Wrap
                         key={item.title}
-                        className={`glass p-6 transition-all hover:-translate-y-1 ${
+                        {...wrapProps}
+                        className={`group glass block p-6 transition-all hover:-translate-y-1 ${
                           gold ? "hover:border-amber-400/40" : "hover:border-brand-ochre/40"
-                        }`}
+                        } ${item.url ? "cursor-pointer" : ""}`}
                       >
                         <div className="mb-4 flex items-center justify-between">
-                          <Icon
-                            className={`h-6 w-6 ${gold ? "text-amber-400" : "text-brand-ochre"}`}
-                            aria-hidden
-                          />
+                          {item.badge ? (
+                            <img
+                              src={item.badge}
+                              alt={`${item.title} badge`}
+                              loading="lazy"
+                              className="h-12 w-12 object-contain"
+                            />
+                          ) : (
+                            <Icon
+                              className={`h-6 w-6 ${gold ? "text-amber-400" : "text-brand-ochre"}`}
+                              aria-hidden
+                            />
+                          )}
                           <span
                             className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
                               gold
@@ -211,8 +219,16 @@ export default function CVHighlights() {
                         </div>
                         <h3 className="text-sm font-bold leading-snug text-white">{item.title}</h3>
                         <p className="mt-1.5 text-sm text-slate-400">{item.issuer}</p>
-                        <p className="mt-2 font-mono text-xs text-slate-500">{item.year}</p>
-                      </div>
+                        <div className="mt-2 flex items-center justify-between">
+                          <p className="font-mono text-xs text-slate-500">{item.year}</p>
+                          {item.url && (
+                            <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-slate-500 transition-colors group-hover:text-brand-ochre">
+                              Verify
+                              <ExternalLink className="h-3 w-3" aria-hidden />
+                            </span>
+                          )}
+                        </div>
+                      </Wrap>
                     );
                   })}
                 </div>
