@@ -5,7 +5,7 @@
 Zyad Husseini is an Egyptian data analyst, economist and entrepreneur working
 between Bordeaux, France and Cairo, Egypt. He is Chief Executive Officer of PNM
 Agency, a data analyst at Pack 'N' Move Logistics Egypt, and co-founder of
-Matgarak and NAVI. He is completing an MSc in Data Analytics for Business at
+Matgarak and founder of NAVI. He is completing an MSc in Data Analytics for Business at
 Kedge Business School and holds a BA in Econometrics and Quantitative Economics
 from The American University in Cairo (2025). He has published research on
 predicting in-game spending with machine learning and on renewable energy and
@@ -66,7 +66,7 @@ Current:
 - Chief Executive Officer — PNM Agency (Jun 2026 – present)
 - Data Analyst — Pack 'N' Move Logistics Egypt (Apr 2026 – present)
 - Co-Founder — Matgarak (Jan 2026 – present)
-- Co-Founder — NAVI (Nov 2025 – present)
+- Founder — NAVI (Nov 2025 – present)
 
 Previous:
 - Interim Chief Marketing Officer — RESET EGY (Mar 2026 – May 2026)

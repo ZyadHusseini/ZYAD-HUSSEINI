@@ -160,7 +160,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What does Zyad Husseini do?",
     answer:
-      "He turns business data into decisions — building Power BI dashboards and data models, running econometric analysis, and developing AI products. He is CEO of PNM Agency, a data analyst at Pack 'N' Move Logistics Egypt, and co-founder of both Matgarak and NAVI. Earlier roles covered AI automation at bub AI, AI product development at Brayn Solutions, investment analysis at Media Trade and business intelligence at EFG Holding.",
+      "He turns business data into decisions — building Power BI dashboards and data models, running econometric analysis, and developing AI products. He is CEO of PNM Agency, a data analyst at Pack 'N' Move Logistics Egypt, and co-founder of Matgarak and founder of NAVI. Earlier roles covered AI automation at bub AI, AI product development at Brayn Solutions, investment analysis at Media Trade and business intelligence at EFG Holding.",
   },
   {
     question: "Where did he study?",
@@ -290,11 +290,11 @@ export const mainExperience: Job[] = [
     tags: ["E-commerce", "Product", "Startup"],
   },
   {
-    role: "Co-Founder",
+    role: "Founder",
     company: "NAVI",
     period: "Nov 2025 – Present",
     type: "Full-time",
-    description: "Co-founded a student operating system bringing courses, notes, schedules and AI tools together.",
+    description: "Founded a student operating system bringing courses, notes, schedules and AI tools together.",
     tags: ["Ed-Tech", "Product", "AI"],
   },
   {
@@ -580,7 +580,7 @@ export interface Venture {
 }
 
 export const venturesIntro =
-  "Data analyst and entrepreneur building digital products, brands, and businesses across tech, marketing, and logistics. CEO of PNM Agency; co-founder of Matgarak and NAVI.";
+  "Data analyst and entrepreneur building digital products, brands, and businesses across tech, marketing, and logistics. CEO of PNM Agency; co-founder of Matgarak and founder of NAVI.";
 
 export const ventures: Venture[] = [
   {
@@ -732,6 +732,7 @@ export const esports: {
 export type CompanyRelation =
   | "Current role"
   | "Co-founded"
+  | "Founded"
   | "Venture"
   | "Previous"
   | "Collaboration";
@@ -798,8 +799,8 @@ export const companies: Company[] = [
   },
   {
     name: "NAVI",
-    relation: "Co-founded",
-    role: "Co-Founder",
+    relation: "Founded",
+    role: "Founder",
     period: "Nov 2025 — present",
     summary:
       "A student operating system — courses, notes, schedules, study groups and AI tools in one command centre.",

@@ -37,7 +37,7 @@ export const fr: Pack = {
     {
       question: "Que fait Zyad Husseini ?",
       answer:
-        "Il transforme les données d'entreprise en décisions — conception de tableaux de bord et de modèles de données Power BI, analyses économétriques et développement de produits d'IA. Il est CEO de PNM Agency, analyste de données chez Pack 'N' Move Logistics Egypt, et cofondateur de Matgarak et de NAVI. Ses postes précédents couvrent l'automatisation par IA chez bub AI, le développement produit chez Brayn Solutions, l'analyse d'investissement chez Media Trade et la business intelligence chez EFG Holding.",
+        "Il transforme les données d'entreprise en décisions — conception de tableaux de bord et de modèles de données Power BI, analyses économétriques et développement de produits d'IA. Il est CEO de PNM Agency, analyste de données chez Pack 'N' Move Logistics Egypt, et cofondateur de Matgarak et fondateur de NAVI. Ses postes précédents couvrent l'automatisation par IA chez bub AI, le développement produit chez Brayn Solutions, l'analyse d'investissement chez Media Trade et la business intelligence chez EFG Holding.",
     },
     {
       question: "Où a-t-il étudié ?",
@@ -92,7 +92,7 @@ export const fr: Pack = {
   ],
 
   venturesIntro:
-    "Analyste de données et entrepreneur, il construit des produits numériques, des marques et des entreprises dans la tech, le marketing et la logistique. CEO de PNM Agency ; cofondateur de Matgarak et de NAVI.",
+    "Analyste de données et entrepreneur, il construit des produits numériques, des marques et des entreprises dans la tech, le marketing et la logistique. CEO de PNM Agency ; cofondateur de Matgarak et fondateur de NAVI.",
 
   ventures: [
     { category: "Agence digitale", description: "Agence digitale qui conçoit marques, sites web et marketing pour des clients de toute la région. Zyad en est le CEO." },
