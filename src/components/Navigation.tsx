@@ -182,6 +182,17 @@ export default function Navigation({ visible }: { visible: boolean }) {
                       </a>
                     </li>
                   ))}
+                  {/* A standalone page, not a section anchor, so it lives here
+                      rather than in navLinks. */}
+                  <li>
+                    <a
+                      href="/who-is-zyad-husseini/"
+                      onClick={() => setMoreOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
+                    >
+                      Who Is Zyad?
+                    </a>
+                  </li>
                 </motion.ul>
               )}
             </li>
@@ -270,11 +281,21 @@ export default function Navigation({ visible }: { visible: boolean }) {
                 </motion.a>
               ))}
               <motion.a
+                href="/who-is-zyad-husseini/"
+                onClick={() => setMenuOpen(false)}
+                initial={{ opacity: 0, x: -32 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.08 + navLinks.length * 0.07, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="py-1.5 text-2xl font-bold text-white/90 transition-colors hover:text-brand-ochre"
+              >
+                Who Is Zyad?
+              </motion.a>
+              <motion.a
                 href="#contact"
                 onClick={() => setMenuOpen(false)}
                 initial={{ opacity: 0, x: -32 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.08 + navLinks.length * 0.07, duration: 0.4 }}
+                transition={{ delay: 0.08 + (navLinks.length + 1) * 0.07, duration: 0.4 }}
                 className="mt-4 w-fit rounded-full bg-gradient-to-r from-brand-ochre to-brand-garnet px-6 py-2.5 text-base font-semibold text-white"
               >
                 {t("hireMe")}
