@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Database, Fingerprint, Github, GraduationCap, Instagram, Link, Linkedin, Mail } from "lucide-react";
+import { Database, Fingerprint, Github, GraduationCap, HelpCircle, Instagram, Link, Linkedin, Mail } from "lucide-react";
 import { identity } from "../data/localized";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -136,6 +136,15 @@ export default function HeroSection({ started }: { started: boolean }) {
             className="glass px-8 py-3.5 font-semibold text-white transition-colors hover:border-brand-ochre/50"
           >
             Get In Touch
+          </a>
+          {/* Full-page identity summary — its own route, so people (and the
+              search engines that surface it) can land straight on it. */}
+          <a
+            href="/who-is-zyad-husseini/"
+            className="glass inline-flex items-center gap-2 px-8 py-3.5 font-semibold text-white transition-colors hover:border-brand-ochre/50"
+          >
+            <HelpCircle className="h-4 w-4 text-brand-ochre" aria-hidden />
+            Who Is Zyad?
           </a>
         </motion.div>
 
